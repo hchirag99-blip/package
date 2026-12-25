@@ -582,15 +582,10 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
  if(days){days.classList.add('sa-days');$('saDays').appendChild(days)}
  if(list)$('simpleExerciseList').appendChild(list);
  const timer=$('timer'),start=$('startTimer'),stop=$('stopTimer');
- if(timer){timer.id='saTimer';$('saTimer').classList.add('sa-timer')}
- if(start){start.id='saTimerStart';start.classList.add('sa-mini');$('saTimerStart').textContent='Start'}
- if(stop){stop.id='saTimerReset';stop.classList.add('sa-mini');$('saTimerReset').textContent='Reset'}
- // Existing timer handlers were attached before the elements moved/renamed.
- // Reconnect the compact controls to the original timer state.
- let t=null,left=90;
- const drawTimer=()=>{$('saTimer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};
- $('saTimerStart').addEventListener('click',()=>{if(t)return;t=setInterval(()=>{left--;drawTimer();if(left<=0){clearInterval(t);t=null;left=90;drawTimer();if(navigator.vibrate)navigator.vibrate([150,80,150])}},1000)});
- $('saTimerReset').addEventListener('click',()=>{clearInterval(t);t=null;left=90;drawTimer()});drawTimer();
+ if(timer){timer.classList.add('sa-timer');$('saTimer').appendChild(timer)}
+ if(start){start.classList.add('sa-mini');start.textContent='Start';$('saTimerStart').appendChild(start)}
+ if(stop){stop.classList.add('sa-mini');stop.textContent='Reset';$('saTimerReset').appendChild(stop)}
+ // Keep the original timer handlers and state intact; only move their controls.
  const completionStore=()=>{data.simpleCompletions=data.simpleCompletions||{};return data.simpleCompletions};
  const dateKey=()=>todayKey();
  const key=()=>dateKey()+'_'+selected;
@@ -613,7 +608,7 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
   selectedPlan.ex.forEach((ex,ei)=>{for(let si=0;si<ex[1];si++){total++;if(session[ei+'_'+si]?.done)done++}});
   const pct=total?Math.round(done/total*100):100;
   $('saProgressBar').style.width=pct+'%';$('saProgressText').textContent=done+' of '+total+' sets completed';$('saProgressPct').textContent=pct+'%';
-  const complete=total===0||done===total;
+  const complete=total>0&&done===total;
   $('saComplete').classList.toggle('ready',complete&&!completionStore()[key()]);
   $('saComplete').disabled=!complete;
   $('saCompleteNote').textContent=completionStore()[key()]?'Session completed. Recover well—you earned it.':complete?'All sets checked. Lock in the session.':'Tick off each set as you finish it. The finish button unlocks when every planned set is checked.';
