@@ -387,6 +387,28 @@ body:has(#simpleApp)>.wrap{display:none!important}
 #simpleApp .sa-footer{grid-column:1/-1;padding:14px 0}
 @media(max-width:760px){#simpleApp .sa-shell{display:flex;flex-direction:column;width:100%;padding:0 14px}#simpleApp .sa-top{width:calc(100% + 28px);margin:0 -14px;padding:14px 16px}#simpleApp .sa-clock{width:100%;padding:20px 0 14px}#simpleApp .sa-card{width:100%;padding:16px;margin-bottom:13px;border-radius:16px}#simpleApp .sa-card:nth-of-type(n){grid-column:auto;grid-row:auto}#simpleExerciseList .ex-visual>a:first-child{flex-basis:112px;width:112px;height:96px}#simpleApp .sa-bottom-nav{width:100%;border-radius:15px 15px 0 0}}
 @media(min-width:761px){#simpleApp .sa-clock-card{position:sticky;top:94px}}
+
+/* Full-screen horizontal curtain panels */
+#simpleApp{height:100dvh;min-height:100dvh;overflow:hidden;padding:0;background:#090a0e}
+#simpleApp .sa-shell{height:100%;width:100%;max-width:none;margin:0;padding:0;display:flex;flex-direction:row;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#simpleApp .sa-shell::-webkit-scrollbar{display:none}
+#simpleApp .sa-slide-panel{flex:0 0 100%;width:100%;height:100%;min-width:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;padding:18px clamp(14px,3vw,34px) 100px;display:flex;flex-direction:column;gap:14px;overscroll-behavior-y:contain}
+#simpleApp .sa-slide-panel>.sa-top{position:sticky;top:-18px;z-index:5;width:calc(100% + 2 * clamp(14px,3vw,34px));margin:-18px calc(-1 * clamp(14px,3vw,34px)) 0;padding:16px clamp(14px,3vw,34px);background:rgba(9,10,14,.94);backdrop-filter:blur(18px)}
+#simpleApp .sa-slide-panel>.sa-clock{display:flex;justify-content:space-between;align-items:end;margin:8px 0}
+#simpleApp .sa-slide-panel>.sa-card{width:100%;max-width:850px;margin:0 auto;box-sizing:border-box}
+#simpleApp .sa-slide-panel[data-panel="home"]>.sa-card{max-width:850px}
+#simpleApp .sa-slide-panel[data-panel="workout"]{background:radial-gradient(ellipse at top,#171323 0%,#090a0e 55%)}
+#simpleApp .sa-slide-panel[data-panel="timer"]{justify-content:center;background:radial-gradient(ellipse at center,#1b1530 0%,#090a0e 68%)}
+#simpleApp .sa-slide-panel[data-panel="timer"]>.sa-card{max-width:620px}
+#simpleApp .sa-slide-panel[data-panel="progress"]>.sa-card{max-width:850px}
+#simpleApp .sa-bottom-nav{position:fixed;z-index:50;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);padding:9px 18px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:10px;background:rgba(16,17,23,.96);border:1px solid #30313b;border-bottom:0;border-radius:18px 18px 0 0;backdrop-filter:blur(18px);box-shadow:0 -8px 30px rgba(0,0,0,.28)}
+#simpleApp .sa-bottom-nav a{min-width:62px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#898995;text-decoration:none;padding:5px 12px;border-radius:12px}
+#simpleApp .sa-bottom-nav a span{font-size:21px;line-height:1.1}
+#simpleApp .sa-bottom-nav a small{font-size:10px;font-weight:700}
+#simpleApp .sa-bottom-nav a.active{color:#d6b8ff;background:#2a2038}
+@media(min-width:761px){#simpleApp .sa-slide-panel{align-items:stretch}#simpleApp .sa-slide-panel[data-panel="workout"]>#saWorkout{max-width:980px}}
+@media(max-width:760px){#simpleApp .sa-slide-panel{padding:14px 14px 94px;gap:12px}#simpleApp .sa-slide-panel>.sa-top{width:calc(100% + 28px);margin:-14px -14px 0;padding:14px 16px}#simpleApp .sa-slide-panel>.sa-card{padding:16px;border-radius:16px}#simpleApp .sa-bottom-nav{width:100%;border-radius:15px 15px 0 0}}
+
 </style></head><body>
 <div id="simpleApp">
  <div class="sa-shell">
@@ -433,6 +455,54 @@ body:has(#simpleApp)>.wrap{display:none!important}
   <footer class="sa-footer">ATHLETIC OS · SHOW UP. DO THE WORK. REPEAT.</footer><nav class="sa-bottom-nav" aria-label="Main navigation"><a class="active" href="#saHome"><span>⌂</span><small>Home</small></a><a href="#saWorkout"><span>▤</span><small>Workout</small></a><a href="#saClockCard"><span>◷</span><small>Timer</small></a><a href="#saProgress"><span>◉</span><small>Progress</small></a></nav>
  </div>
 </div>
+
+<script>
+(()=> {
+ const root=document.getElementById('simpleApp');
+ if(!root)return;
+ const shell=root.querySelector('.sa-shell');
+ const top=root.querySelector('.sa-top');
+ const clock=root.querySelector('.sa-clock');
+ const summary=root.querySelector('#saTrainingSummary');
+ const workout=root.querySelector('#saWorkout');
+ const timer=root.querySelector('#saClockCard');
+ const progress=root.querySelector('#saProgress');
+ const rewards=root.querySelector('#saRewards');
+ const physique=root.querySelector('#saPhysique');
+ const account=root.querySelector('#saAccount');
+ const footer=root.querySelector('.sa-footer');
+ const nav=root.querySelector('.sa-bottom-nav');
+ if(!shell||!top||!summary||!workout||!timer||!nav)return;
+ const panels=[];
+ const makePanel=(name,items)=>{
+  const panel=document.createElement('section');panel.className='sa-slide-panel';panel.dataset.panel=name;
+  items.forEach(el=>{if(el)panel.appendChild(el)});
+  shell.appendChild(panel);panels.push(panel);
+ };
+ makePanel('home',[top,clock,summary]);
+ makePanel('workout',[workout]);
+ makePanel('timer',[timer]);
+ makePanel('progress',[progress,rewards,physique,account,footer]);
+ shell.appendChild(nav);
+ const links=[...nav.querySelectorAll('a')];
+ const names=['home','workout','timer','progress'];
+ links.forEach((link,i)=>{
+  link.href='#';
+  link.addEventListener('click',e=>{e.preventDefault();go(i)});
+ });
+ function go(i){const idx=Math.max(0,Math.min(panels.length-1,i));panels[idx].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});setActive(idx)}
+ function setActive(i){links.forEach((l,n)=>l.classList.toggle('active',n===i))}
+ let startX=0,startY=0;
+ shell.addEventListener('touchstart',e=>{if(e.touches.length===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY}},{passive:true});
+ shell.addEventListener('touchend',e=>{
+  if(!startX)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.2){const active=panels.findIndex(p=>{const r=p.getBoundingClientRect();return r.left<innerWidth*.55&&r.right>innerWidth*.45});go(active+(dx<0?1:-1))}
+  startX=0;startY=0;
+ },{passive:true});
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)setActive(panels.indexOf(entry.target))}),{root:shell,threshold:.6});
+ panels.forEach(p=>observer.observe(p));
+})();
+</script>
 <main class="wrap">
 <header class="top hunter-topbar"><div class="top-brand"><div class="brand-mark">ᛟ</div><div><div class="brand">ATHLETIC OS</div><div class="tag">THE HUNTER SYSTEM</div></div></div><div class="top-rank"><img src="assets/rank-e.webp" id="topRankBadge" alt="Hunter rank"><div><small>HUNTER RANK</small><b id="topRank">E-RANK</b></div><strong id="topLevel">Lv. 1</strong></div><div class="top-xp"><div class="top-xp-label"><span id="topXp">0 / 2,500 XP</span><b id="topXpPct">0%</b></div><div class="top-xp-track"><span id="topXpBar"></span></div></div><div class="top-streak"><span class="top-flame">♨</span><div><b id="topStreak">0-DAY STREAK</b><small>CONSISTENCY +15% XP</small></div></div><div class="top-cloud" id="cloudBadge">● LOCAL MODE</div><div class="top-user">◉</div></header>
 <aside class="hunter-sidebar"><nav><a class="active" href="#hunterDashboard">⌂ <span>Dashboard</span></a><a href="#workoutPanel">♧ <span>Workouts</span></a><a href="#hunterStreaks">▦ <span>Streak & Calendar</span></a><a href="#shadowArmy">♟ <span>Shadow Army</span></a><a href="#dungeons">⚔ <span>Dungeons</span></a><a href="#legendaryEquipment">♜ <span>Equipment</span></a><a href="#hunterProgression">▥ <span>Progress</span></a><a href="#hunterAttributes">♛ <span>Achievements</span></a><a href="#cloudAccount">☁ <span>Cloud Sync</span></a></nav><div class="sidebar-hunter"><img src="assets/ui-hunter-sidebar.webp" alt="Hunter overlooking a shadow realm"></div></aside>
