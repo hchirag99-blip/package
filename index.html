@@ -411,6 +411,29 @@ body:has(#simpleApp)>.wrap{display:none!important}
 
 
 
+
+/* FINAL SCROLL FIX: flex panels must not shrink their content to viewport height */
+#simpleApp .sa-shell{align-items:stretch!important}
+#simpleApp .sa-slide-panel{
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:flex-start!important;
+ align-items:stretch!important;
+ height:100dvh!important;
+ min-height:100dvh!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+}
+#simpleApp .sa-slide-panel>*{
+ flex:0 0 auto!important;
+ min-height:max-content;
+}
+#simpleApp .sa-slide-panel>.sa-top{flex:0 0 auto!important}
+#simpleApp .sa-slide-panel>.sa-card{flex:0 0 auto!important;height:auto!important}
+#simpleApp .sa-slide-panel[data-panel="workout"]>#saWorkout{min-height:max-content!important}
+#simpleApp .sa-slide-panel[data-panel="progress"]>.sa-card{min-height:max-content!important}
+#simpleApp .sa-bottom-nav{flex:0 0 auto!important}
+
 /* SCROLL FIX: keep horizontal panels, restore reliable vertical scrolling */
 html,body{height:100%;min-height:100%;overflow:hidden}
 #simpleApp{height:100dvh;min-height:0;overflow:hidden}
