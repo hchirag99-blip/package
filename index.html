@@ -1123,16 +1123,27 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/exampl
  function shapeGeometry(source,mode){
   const g=source.clone(),p=g.attributes.position,v=new THREE.Vector3();const box=new THREE.Box3().setFromBufferAttribute(p),h=box.max.y-box.min.y;
   for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const y=(v.y-box.min.y)/h;let sx=1,sz=1;
-   if(mode==='current'){if(y>.48&&y<.78){const t=(y-.48)/.30;sx=1.035-.055*t;sz=1.025-.015*t;}if(y>=.78&&y<.91)sx=1.015;}
-   else{
-    // Toji-inspired anime-athlete target: wider upper torso, thick chest/back,
-    // fuller arms and a tighter waist.
-    if(y>.34&&y<.46){const t=(y-.34)/.12;sx=THREE.MathUtils.lerp(1.04,1.19,t);sz=THREE.MathUtils.lerp(1.03,1.16,t);}
-    else if(y>=.46&&y<.60){const t=(y-.46)/.14;sx=THREE.MathUtils.lerp(1.19,1.12,t);sz=THREE.MathUtils.lerp(1.16,1.13,t);}
-    else if(y>=.60&&y<.76){const t=(y-.60)/.16;sx=THREE.MathUtils.lerp(1.12,.84,t);sz=THREE.MathUtils.lerp(1.13,.91,t);}
-    else if(y>=.76&&y<.91){sx=1.075;sz=1.06;}
+   if(mode==='current'){
+    // Preserve the baseline silhouette; only a very subtle posture adjustment.
+    if(y>.43&&y<.76){const t=(y-.43)/.33;sx=1.015-.025*t;sz=1.01;}
+   } else {
+    // Dramatic anime-athlete target: broad delts/lats, thick chest and arms,
+    // narrow waist, and stronger thighs. Height bands follow the full-body mesh.
+    const smooth=(a,b,x)=>{const t=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+    const chest=smooth(.57,.66,y)*(1-smooth(.75,.81,y));
+    const shoulder=smooth(.68,.75,y)*(1-smooth(.80,.86,y));
+    const waist=smooth(.43,.49,y)*(1-smooth(.56,.62,y));
+    const thigh=smooth(.10,.17,y)*(1-smooth(.32,.39,y));
+    const nx=Math.abs((v.x-(box.min.x+box.max.x)/2)/((box.max.x-box.min.x)/2));
+    const armZone=smooth(.19,.27,nx)*(1-smooth(.39,.48,nx))*smooth(.48,.57,y)*(1-smooth(.73,.79,y));
+    const torsoZone=1-smooth(.20,.30,nx);
+    const upper=chest*.24+shoulder*.20;
+    sx=1+torsoZone*(upper-waist*.19)+armZone*.48+thigh*.17;
+    sz=1+torsoZone*(chest*.22+shoulder*.13-waist*.12)+armZone*.25+thigh*.13;
+    // Add a little extra shoulder width without enlarging the head.
+    if(y>.70&&y<.79)sx=Math.max(sx,1+torsoZone*.30+armZone*.25);
    }
-   p.setXYZ(i,v.x*sx,v.y,v.z*sz);
+   p.setXYZ(i,(v.x-(box.min.x+box.max.x)/2)*sx+(box.min.x+box.max.x)/2,v.y,(v.z-(box.min.z+box.max.z)/2)*sz+(box.min.z+box.max.z)/2);
   }p.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();return g;
  }
  function createViewer(id,mode){
