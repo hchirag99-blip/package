@@ -674,7 +674,7 @@ html,body{height:100%;min-height:100%;overflow:hidden}
   <section class="sa-card" id="saPhysique"><div class="sa-kicker">YOUR PHYSIQUE EVOLUTION</div><div style="font-size:18px;font-weight:850;margin:5px 0 12px">LEAN HUNTER · NOT BULK</div><div class="sa-physique-intro">Two rotatable models. Drag either model to turn it; use the reset control to return to the front.</div>
    <div class="sa-model-grid">
     <article class="sa-model-card"><div class="sa-model-head"><div><span class="sa-model-tag">BASELINE</span><h3>01 · CURRENT</h3></div><span class="sa-model-dot"></span></div><div class="sa-model-stage"><canvas id="saCurrentModel" aria-label="Rotatable 3D model representing current physique"></canvas><div class="sa-model-hint">DRAG TO ROTATE</div></div><div class="sa-model-foot"><span>Based on your reference photos</span><button type="button" class="sa-model-reset" data-reset="saCurrentModel">Reset view ↺</button></div></article>
-    <article class="sa-model-card sa-model-goal"><div class="sa-model-head"><div><span class="sa-model-tag">YOUR DIRECTION</span><h3>02 · GOAL</h3></div><span class="sa-model-dot"></span></div><div class="sa-model-stage"><canvas id="saGoalModel" aria-label="Rotatable 3D model representing a realistic lean athletic goal physique"></canvas><div class="sa-model-hint">DRAG TO ROTATE</div></div><div class="sa-model-foot"><span>Lean athletic · not bulky</span><button type="button" class="sa-model-reset" data-reset="saGoalModel">Reset view ↺</button></div></article>
+    <article class="sa-model-card sa-model-goal"><div class="sa-model-head"><div><span class="sa-model-tag">YOUR DIRECTION</span><h3>02 · GOAL</h3></div><span class="sa-model-dot"></span></div><div class="sa-model-stage"><canvas id="saGoalModel" aria-label="Rotatable 3D model representing a realistic lean athletic goal physique"></canvas><div class="sa-model-hint">DRAG TO ROTATE</div></div><div class="sa-model-foot"><span>Anime-athlete target · heavily defined</span><button type="button" class="sa-model-reset" data-reset="saGoalModel">Reset view ↺</button></div></article>
    </div>
    <div class="sa-model-note">Both viewers use a realistic textured human mesh. The current view is a visual baseline; the goal view subtly reshapes shoulder, chest and waist proportions toward a lean athletic V-taper. It is an illustration, not a scan or guaranteed prediction.</section>
   <section class="sa-card" id="saAccount"><div class="sa-kicker">ACCOUNT & BACKUP</div><div class="sa-account" id="saCloudStatus">Your existing sign-in and cloud sync remain available in the original app data.</div><button class="sa-mini" id="saExport" style="margin-top:12px">Export workout backup</button></section>
@@ -1123,7 +1123,14 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/exampl
   const g=source.clone(),p=g.attributes.position,v=new THREE.Vector3();const box=new THREE.Box3().setFromBufferAttribute(p),h=box.max.y-box.min.y;
   for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const y=(v.y-box.min.y)/h;let sx=1,sz=1;
    if(mode==='current'){if(y>.48&&y<.78){const t=(y-.48)/.30;sx=1.035-.055*t;sz=1.025-.015*t;}if(y>=.78&&y<.91)sx=1.015;}
-   else{if(y>.43&&y<.59){const t=(y-.43)/.16;sx=THREE.MathUtils.lerp(.91,1.12,t);sz=THREE.MathUtils.lerp(.94,1.08,t);}else if(y>=.59&&y<.78){const t=(y-.59)/.19;sx=THREE.MathUtils.lerp(1.12,1.015,t);sz=THREE.MathUtils.lerp(1.08,1.015,t);}else if(y>=.78&&y<.91){sx=1.045;sz=1.025;}}
+   else{
+    // Toji-inspired anime-athlete target: wider upper torso, thick chest/back,
+    // fuller arms and a tighter waist.
+    if(y>.34&&y<.46){const t=(y-.34)/.12;sx=THREE.MathUtils.lerp(1.04,1.19,t);sz=THREE.MathUtils.lerp(1.03,1.16,t);}
+    else if(y>=.46&&y<.60){const t=(y-.46)/.14;sx=THREE.MathUtils.lerp(1.19,1.12,t);sz=THREE.MathUtils.lerp(1.16,1.13,t);}
+    else if(y>=.60&&y<.76){const t=(y-.60)/.16;sx=THREE.MathUtils.lerp(1.12,.84,t);sz=THREE.MathUtils.lerp(1.13,.91,t);}
+    else if(y>=.76&&y<.91){sx=1.075;sz=1.06;}
+   }
    p.setXYZ(i,v.x*sx,v.y,v.z*sz);
   }p.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();return g;
  }
