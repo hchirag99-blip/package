@@ -657,9 +657,15 @@ html,body{height:100%;min-height:100%;overflow:hidden}
      </svg>
     </div>
     <div class="sa-countdown-controls">
-     <div class="sa-countdown-readout" id="saCountdownReadout">30:00</div>
-     <label class="sa-duration-label" for="saDuration">DURATION · MINUTES</label>
-     <input id="saDuration" class="sa-duration" type="number" min="1" max="180" step="1" value="30"/>
+     <div class="sa-countdown-readout" id="saCountdownReadout">01:30</div>
+     <label class="sa-duration-label" for="saDuration">REST TIMER · SECONDS (MAX 2 MIN)</label>
+     <input id="saDuration" class="sa-duration" type="number" min="5" max="120" step="5" value="90"/>
+     <div class="sa-rest-presets" aria-label="Quick rest durations">
+      <button class="sa-mini" type="button" data-rest-seconds="40">40s</button>
+      <button class="sa-mini" type="button" data-rest-seconds="60">60s</button>
+      <button class="sa-mini" type="button" data-rest-seconds="90">90s</button>
+      <button class="sa-mini" type="button" data-rest-seconds="120">2 min</button>
+     </div>
      <div class="sa-countdown-buttons">
       <button class="sa-mini sa-start" id="saCountdownStart" type="button">Start</button>
       <button class="sa-mini" id="saCountdownStop" type="button" disabled>Stop</button>
@@ -995,7 +1001,7 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
  const days=$('days'),list=$('exerciseList');
  if(days){days.classList.add('sa-days');$('saDays').appendChild(days)}
  if(list)$('simpleExerciseList').appendChild(list);
- // Standalone analogue countdown timer (default: 30 minutes).
+ // Short gym-rest countdown timer (default: 90 seconds).
  const tickGroup=$('saDialTicks'),numberGroup=$('saDialNumbers');
  for(let n=0;n<60;n++){
   const a=n*Math.PI/30-Math.PI/2,major=n%5===0;
@@ -1009,7 +1015,7 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
   const t=document.createElementNS('http://www.w3.org/2000/svg','text');
   t.setAttribute('x',tx);t.setAttribute('y',ty+4);t.setAttribute('text-anchor','middle');t.setAttribute('class','dial-number');t.textContent=n;numberGroup.appendChild(t);
  }
- let countdownTotal=1800,countdownLeft=1800,countdownInterval=null;
+ let countdownTotal=90,countdownLeft=90,countdownInterval=null;
  const formatCountdown=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
  function paintCountdown(){
   $('saCountdownReadout').textContent=formatCountdown(countdownLeft);
@@ -1025,10 +1031,16 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
   $('saCountdownStart').disabled=countdownLeft<=0;
   $('saCountdownStop').disabled=true;
  }
+ root.querySelectorAll('[data-rest-seconds]').forEach(button=>button.addEventListener('click',()=>{
+  if(countdownInterval)return;
+  const seconds=Number(button.dataset.restSeconds);
+  $('saDuration').value=seconds;countdownTotal=seconds;countdownLeft=seconds;
+  $('saCountdownHint').textContent=seconds+' second rest selected. Press Start when ready.';paintCountdown();
+ }));
  $('saDuration').addEventListener('change',()=>{
   if(countdownInterval)return;
-  const mins=Math.max(1,Math.min(180,Number($('saDuration').value)||30));
-  $('saDuration').value=mins;countdownTotal=mins*60;countdownLeft=countdownTotal;
+  const seconds=Math.max(5,Math.min(120,Number($('saDuration').value)||90));
+  $('saDuration').value=seconds;countdownTotal=seconds;countdownLeft=countdownTotal;
   $('saCountdownHint').textContent='Set your session time, then press Start.';paintCountdown();
  });
  $('saCountdownStart').addEventListener('click',()=>{
@@ -1045,7 +1057,7 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
   stopCountdown();$('saCountdownStart').disabled=false;$('saCountdownHint').textContent='Paused. Press Start to continue.';
  });
  $('saCountdownReset').addEventListener('click',()=>{
-  stopCountdown();countdownTotal=Math.max(1,Math.min(180,Number($('saDuration').value)||30))*60;countdownLeft=countdownTotal;
+  stopCountdown();countdownTotal=Math.max(5,Math.min(120,Number($('saDuration').value)||90));countdownLeft=countdownTotal;
   $('saCountdownStart').disabled=false;$('saCountdownHint').textContent='Timer reset. Ready when you are.';paintCountdown();
  });
  paintCountdown();
@@ -1136,5 +1148,9 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
 #simpleApp .sa-done{background:linear-gradient(100deg,#feda75,#fa7e1e,#d62976,#962fbf)!important;color:#fff!important;box-shadow:none!important}
 #simpleApp .sa-mini,#simpleApp .sa-start{background:#1b1b1b!important;border:1px solid #363636!important;color:#fff!important}
 #simpleApp .sa-status{color:#ff6874!important;border-color:#64232b!important;background:#241014!important}
+
+#simpleApp .sa-rest-presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#simpleApp .sa-rest-presets button{min-width:0;padding:9px 12px;border-radius:999px;background:#1b1b1b;border:1px solid #363636;color:#fafafa;font-size:12px;font-weight:800}
+#simpleApp .sa-rest-presets button:active{border-color:#ff3040;color:#ff6874}
 </style>
 </body></html>
