@@ -688,6 +688,77 @@ body:has(#simpleApp){background:#121212!important}
 #simpleApp button:focus-visible,#simpleApp a:focus-visible,#simpleApp input:focus-visible{outline:2px solid #1ed760!important;outline-offset:3px!important}
 @media(prefers-reduced-motion:no-preference){#simpleApp .sa-status{animation:none!important}}
 
+
+/* ATHLETIC OS — cinematic emerald aurora backdrop */
+#simpleApp{
+ background-color:#080d0b!important;
+ background-image:
+  radial-gradient(ellipse 75% 48% at 8% 0%,rgba(30,215,96,.19),transparent 68%),
+  radial-gradient(ellipse 58% 48% at 100% 24%,rgba(0,180,145,.13),transparent 70%),
+  radial-gradient(ellipse 65% 55% at 48% 105%,rgba(22,92,57,.22),transparent 72%),
+  linear-gradient(145deg,#080d0b 0%,#0b1110 48%,#080b0a 100%)!important;
+ background-size:140% 140%!important;
+ animation:saAuroraDrift 24s ease-in-out infinite alternate;
+}
+body:has(#simpleApp){background:#080d0b!important}
+#simpleApp .sa-slide-panel,
+#simpleApp .sa-slide-panel[data-panel="workout"],
+#simpleApp .sa-slide-panel[data-panel="timer"]{
+ background:
+  radial-gradient(ellipse at 12% 12%,rgba(30,215,96,.085),transparent 38%),
+  radial-gradient(ellipse at 92% 70%,rgba(0,168,126,.07),transparent 42%),
+  linear-gradient(180deg,rgba(8,13,11,.22),rgba(8,13,11,.72))!important;
+ background-size:160% 160%!important;
+ animation:saPanelGlow 30s ease-in-out infinite alternate;
+}
+#simpleApp .sa-slide-panel:before{
+ content:"";display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;
+ opacity:.13;
+ background-image:
+  radial-gradient(circle at 1px 1px,rgba(255,255,255,.38) 1px,transparent 1.25px);
+ background-size:26px 26px;
+ mask-image:linear-gradient(180deg,black,transparent 82%);
+}
+#simpleApp .sa-card{
+ background:linear-gradient(145deg,rgba(25,34,29,.91),rgba(17,23,20,.94))!important;
+ border:1px solid rgba(143,255,184,.12)!important;
+ box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035)!important;
+ backdrop-filter:blur(14px);
+}
+#simpleApp #saTrainingSummary{
+ background:linear-gradient(112deg,rgba(20,75,43,.88),rgba(20,31,25,.94) 58%,rgba(16,24,20,.96))!important;
+ border-color:rgba(30,215,96,.28)!important;
+ box-shadow:0 18px 55px rgba(0,0,0,.3),0 0 42px rgba(30,215,96,.055)!important;
+}
+#simpleExerciseList .exercise{
+ background:linear-gradient(145deg,rgba(29,38,33,.96),rgba(17,23,20,.98))!important;
+ border-color:rgba(143,255,184,.13)!important;
+}
+#simpleExerciseList .ex-visual{
+ background:rgba(5,12,8,.68)!important;
+ border-color:rgba(143,255,184,.13)!important;
+}
+#simpleApp .sa-stat{
+ background:linear-gradient(145deg,rgba(30,65,43,.48),rgba(25,30,27,.92))!important;
+ border-color:rgba(143,255,184,.14)!important;
+}
+#simpleApp .sa-bottom-nav{
+ background:rgba(12,20,15,.91)!important;
+ border-color:rgba(143,255,184,.2)!important;
+ box-shadow:0 12px 40px rgba(0,0,0,.55),0 0 24px rgba(30,215,96,.055)!important;
+}
+@keyframes saAuroraDrift{
+ 0%{background-position:0% 0%}
+ 100%{background-position:100% 100%}
+}
+@keyframes saPanelGlow{
+ 0%{background-position:0% 0%}
+ 100%{background-position:100% 100%}
+}
+@media(prefers-reduced-motion:reduce){
+ #simpleApp,#simpleApp .sa-slide-panel{animation:none!important}
+}
+
 </style></head><body>
 <div id="simpleApp">
  <div class="sa-shell">
