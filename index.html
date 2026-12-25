@@ -630,6 +630,64 @@ html,body{height:100%;min-height:100%;overflow:hidden}
  @keyframes saPulse{0%,100%{box-shadow:0 0 0 rgba(195,255,91,0)}50%{box-shadow:0 0 18px rgba(195,255,91,.12)}}
 }
 
+
+/* ATHLETIC OS — Spotify-inspired visual system */
+#simpleApp{--sa-bg:#121212;--sa-panel:#181818;--sa-line:#303030;--sa-text:#fff;--sa-muted:#b3b3b3;--sa-accent:#1ed760;--sa-violet:#1ed760;--sa-pink:#1ed760;background:#121212!important;color:#fff!important;font-family:Arial,ui-sans-serif,system-ui,-apple-system,sans-serif!important}
+body:has(#simpleApp){background:#121212!important}
+#simpleApp .sa-slide-panel,#simpleApp .sa-slide-panel[data-panel="workout"],#simpleApp .sa-slide-panel[data-panel="timer"]{background:#121212!important}
+#simpleApp .sa-slide-panel:before{display:none!important}
+#simpleApp .sa-top{background:rgba(18,18,18,.96)!important;border-bottom:1px solid #282828!important;backdrop-filter:blur(18px)!important}
+#simpleApp .sa-brand{color:#fff!important;letter-spacing:1.5px!important;font-weight:900!important}
+#simpleApp .sa-brand span{color:#1ed760!important;text-shadow:none!important}
+#simpleApp .sa-status{color:#1ed760!important;background:#1b3325!important;border:1px solid #285b3b!important}
+#simpleApp .sa-time{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;filter:none!important;text-shadow:none!important;letter-spacing:-3px!important}
+#simpleApp .sa-date,#simpleApp .sa-kicker{color:#b3b3b3!important}
+#simpleApp .sa-title{color:#fff!important;letter-spacing:-1.3px!important}
+#simpleApp .sa-card{background:#181818!important;border:1px solid #282828!important;border-radius:12px!important;box-shadow:none!important}
+#simpleApp .sa-card:after{display:none!important}
+#simpleApp #saTrainingSummary{background:linear-gradient(115deg,#1d3325,#181818 72%)!important;border-color:#285b3b!important}
+#simpleApp .sa-focus{color:#b3b3b3!important}
+#simpleApp .sa-days .day{background:#242424!important;border:1px solid #383838!important;color:#fff!important;border-radius:9px!important;box-shadow:none!important}
+#simpleApp .sa-days .day.active{background:#1ed760!important;color:#071b0d!important;border-color:#1ed760!important;box-shadow:none!important}
+#simpleApp .sa-days .day.active small,#simpleApp .sa-days .day.active b{color:#071b0d!important}
+#simpleApp .sa-progress{background:#3e3e3e!important;height:7px!important}
+#simpleApp .sa-progress span{background:#1ed760!important;box-shadow:none!important}
+#simpleApp .sa-progress-copy{color:#b3b3b3!important}
+#simpleExerciseList .exercise{background:#181818!important;border:1px solid #303030!important;border-radius:12px!important;box-shadow:none!important}
+#simpleExerciseList .exercise:active{transform:none!important}
+#simpleExerciseList .ex-name{color:#fff!important}
+#simpleExerciseList .ex-visual{background:#222!important;border:1px solid #333!important;border-radius:10px!important}
+#simpleExerciseList .visual-tag,#simpleExerciseList .demo-link{color:#1ed760!important}
+#simpleExerciseList .visual-note{color:#b3b3b3!important}
+#simpleExerciseList .set{background:#242424!important;border:1px solid #383838!important;border-radius:9px!important;color:#fff!important}
+#simpleExerciseList .set .setcheck{color:#fff!important}
+#simpleExerciseList .set input[type=checkbox]{accent-color:#1ed760!important;filter:none!important}
+#simpleExerciseList .set.done{background:#173522!important;border-color:#1ed760!important}
+#simpleApp .sa-done{color:#071b0d!important;background:#1ed760!important;border:0!important;border-radius:999px!important;box-shadow:none!important}
+#simpleApp .sa-done:not(:disabled):active{filter:brightness(.92)!important;transform:scale(.985)!important}
+#simpleApp .sa-mini,#simpleApp .sa-countdown-buttons button{background:#282828!important;border:1px solid #404040!important;color:#fff!important;border-radius:999px!important;box-shadow:none!important}
+#simpleApp .sa-countdown-buttons .sa-start{background:#1ed760!important;color:#071b0d!important;border-color:#1ed760!important;box-shadow:none!important}
+#simpleApp #saTimer,#simpleApp .sa-countdown-readout{color:#fff!important;text-shadow:none!important}
+#simpleApp .dial-ring{fill:#181818!important;stroke:#1ed760!important}
+#simpleApp .dial-inner{stroke:#383838!important}
+#simpleApp .dial-tick{stroke:#777!important}
+#simpleApp .dial-tick.major,#simpleApp .dial-second{stroke:#1ed760!important}
+#simpleApp .dial-minute{stroke:#fff!important}
+#simpleApp .dial-number{fill:#fff!important}
+#simpleApp .sa-stat{background:#242424!important;border:1px solid #383838!important;border-radius:10px!important;box-shadow:none!important}
+#simpleApp .sa-stat strong{color:#fff!important}
+#simpleApp .sa-stat span{color:#b3b3b3!important}
+#simpleApp .sa-reward-select,#simpleApp .sa-duration{background:#242424!important;border:1px solid #444!important;color:#fff!important;border-radius:8px!important}
+#simpleApp .sa-avatar{background:#202020!important;border:1px solid #3b3b3b!important}
+#simpleApp .sa-avatar-mark{color:#1ed760!important;filter:none!important}
+#simpleApp .sa-account,#simpleApp .sa-footer{color:#b3b3b3!important}
+#simpleApp .sa-bottom-nav{width:min(calc(100% - 24px),500px)!important;background:rgba(24,24,24,.97)!important;border:1px solid #383838!important;border-radius:999px!important;box-shadow:0 8px 30px rgba(0,0,0,.55)!important;backdrop-filter:blur(20px)!important}
+#simpleApp .sa-bottom-nav a{color:#b3b3b3!important;border-radius:999px!important}
+#simpleApp .sa-bottom-nav a.active{color:#1ed760!important;background:#263b2d!important;box-shadow:none!important}
+#simpleApp .sa-bottom-nav a.active small{color:#1ed760!important}
+#simpleApp button:focus-visible,#simpleApp a:focus-visible,#simpleApp input:focus-visible{outline:2px solid #1ed760!important;outline-offset:3px!important}
+@media(prefers-reduced-motion:no-preference){#simpleApp .sa-status{animation:none!important}}
+
 </style></head><body>
 <div id="simpleApp">
  <div class="sa-shell">
