@@ -317,9 +317,9 @@ body:has(#simpleApp)>.wrap{display:none!important}
 
 
 /* Analogue session countdown */
-#simpleApp .sa-clock-card{padding:22px}
-#simpleApp .sa-countdown-layout{display:grid;grid-template-columns:minmax(190px,260px) 1fr;align-items:center;gap:clamp(18px,4vw,38px);margin-top:14px}
-#simpleApp .sa-dial-wrap{width:100%;max-width:260px;margin:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.3))}
+
+
+
 #simpleApp .sa-dial{display:block;width:100%;height:auto;overflow:visible}
 #simpleApp .dial-ring{fill:#10121f;stroke:#5d4c8f;stroke-width:2}
 #simpleApp .dial-inner{fill:none;stroke:#29263d;stroke-width:1}
@@ -332,12 +332,12 @@ body:has(#simpleApp)>.wrap{display:none!important}
 #simpleApp .sa-countdown-readout{font-size:clamp(32px,5vw,48px);font-weight:950;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
 #simpleApp .sa-duration-label{display:block;font-size:9px;letter-spacing:1.4px;color:var(--sa-muted);font-weight:850;margin:13px 0 6px}
 #simpleApp .sa-duration{width:100%;max-width:130px;padding:10px 12px;border-radius:10px;border:1px solid var(--sa-line);background:#0e1018;color:white;font-weight:800}
-#simpleApp .sa-countdown-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
 #simpleApp .sa-countdown-buttons button{min-width:72px;padding:11px 15px}
 #simpleApp .sa-countdown-buttons .sa-start{background:#8b6ce0;border-color:#a98cf6;color:#fff}
 #simpleApp .sa-countdown-buttons button:disabled{opacity:.4;cursor:not-allowed}
 #simpleApp .sa-countdown-hint{font-size:11px;color:var(--sa-muted);margin-top:10px;line-height:1.4}
-@media(max-width:520px){#simpleApp .sa-countdown-layout{grid-template-columns:minmax(0,1fr);gap:14px}#simpleApp .sa-dial-wrap{max-width:220px}#simpleApp .sa-countdown-controls{text-align:center}#simpleApp .sa-duration{max-width:100px}#simpleApp .sa-countdown-buttons{justify-content:center}}
+@media(max-width:520px){#simpleApp .sa-duration{max-width:100px}}
 
 #simpleApp{padding:0 0 calc(86px + env(safe-area-inset-bottom));background:#090a0e;color:#f5f5f7}
 #simpleApp .sa-shell{width:min(100%,1120px);margin:0 auto;padding:0 26px;display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:24px;align-items:start}
@@ -371,11 +371,11 @@ body:has(#simpleApp)>.wrap{display:none!important}
 #simpleExerciseList .sets{gap:8px}
 #simpleExerciseList .set{background:#101117;border-color:#343541;border-radius:12px;min-height:48px}
 #simpleExerciseList .set.done{background:#241b31;border-color:#956bd0}
-#simpleApp .sa-clock-card{align-self:start}
-#simpleApp .sa-countdown-layout{grid-template-columns:minmax(0,1fr);gap:8px}
-#simpleApp .sa-dial-wrap{max-width:210px}
-#simpleApp .sa-countdown-controls{text-align:center}
-#simpleApp .sa-countdown-buttons{justify-content:center}
+
+
+
+
+
 #simpleApp .sa-stats{gap:9px}
 #simpleApp .sa-stat{background:#181922;border-color:#30313c;border-radius:14px}
 #simpleApp .sa-stat strong{font-size:28px}
@@ -386,7 +386,7 @@ body:has(#simpleApp)>.wrap{display:none!important}
 #simpleApp .sa-bottom-nav a.active{color:#d6b8ff;background:#2a2038}
 #simpleApp .sa-footer{grid-column:1/-1;padding:14px 0}
 @media(max-width:760px){#simpleApp .sa-shell{display:flex;flex-direction:column;width:100%;padding:0 14px}#simpleApp .sa-top{width:calc(100% + 28px);margin:0 -14px;padding:14px 16px}#simpleApp .sa-clock{width:100%;padding:20px 0 14px}#simpleApp .sa-card{width:100%;padding:16px;margin-bottom:13px;border-radius:16px}#simpleApp .sa-card:nth-of-type(n){grid-column:auto;grid-row:auto}#simpleExerciseList .ex-visual>a:first-child{flex-basis:112px;width:112px;height:96px}#simpleApp .sa-bottom-nav{width:100%;border-radius:15px 15px 0 0}}
-@media(min-width:761px){#simpleApp .sa-clock-card{position:sticky;top:94px}}
+@media(min-width:761px){}
 
 /* Full-screen horizontal curtain panels */
 #simpleApp{height:100dvh;min-height:100dvh;overflow:hidden;padding:0;background:#090a0e}
@@ -398,8 +398,8 @@ body:has(#simpleApp)>.wrap{display:none!important}
 #simpleApp .sa-slide-panel>.sa-card{width:100%;max-width:850px;margin:0 auto;box-sizing:border-box}
 #simpleApp .sa-slide-panel[data-panel="home"]>.sa-card{max-width:850px}
 #simpleApp .sa-slide-panel[data-panel="workout"]{background:radial-gradient(ellipse at top,#171323 0%,#090a0e 55%)}
-#simpleApp .sa-slide-panel[data-panel="timer"]{justify-content:center;background:radial-gradient(ellipse at center,#1b1530 0%,#090a0e 68%)}
-#simpleApp .sa-slide-panel[data-panel="timer"]>.sa-card{max-width:620px}
+
+
 #simpleApp .sa-slide-panel[data-panel="progress"]>.sa-card{max-width:850px}
 #simpleApp .sa-bottom-nav{position:fixed;z-index:50;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);padding:9px 18px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:10px;background:rgba(16,17,23,.96);border:1px solid #30313b;border-bottom:0;border-radius:18px 18px 0 0;backdrop-filter:blur(18px);box-shadow:0 -8px 30px rgba(0,0,0,.28)}
 #simpleApp .sa-bottom-nav a{min-width:62px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#898995;text-decoration:none;padding:5px 12px;border-radius:12px}
@@ -444,8 +444,7 @@ html,body{height:100%;min-height:100%;overflow:hidden}
 }
 #simpleApp .sa-slide-panel[data-panel="home"],
 #simpleApp .sa-slide-panel[data-panel="workout"],
-#simpleApp .sa-slide-panel[data-panel="timer"],
-#simpleApp .sa-slide-panel[data-panel="progress"]{scrollbar-width:thin;scrollbar-color:rgba(195,255,91,.35) transparent}
+
 #simpleApp .sa-slide-panel::-webkit-scrollbar{width:4px}
 #simpleApp .sa-slide-panel::-webkit-scrollbar-thumb{background:rgba(195,255,91,.28);border-radius:99px}
 @media(max-width:760px){
@@ -634,7 +633,7 @@ html,body{height:100%;min-height:100%;overflow:hidden}
 /* ATHLETIC OS — Spotify-inspired visual system */
 #simpleApp{--sa-bg:#121212;--sa-panel:#181818;--sa-line:#303030;--sa-text:#fff;--sa-muted:#b3b3b3;--sa-accent:#1ed760;--sa-violet:#1ed760;--sa-pink:#1ed760;background:#121212!important;color:#fff!important;font-family:Arial,ui-sans-serif,system-ui,-apple-system,sans-serif!important}
 body:has(#simpleApp){background:#121212!important}
-#simpleApp .sa-slide-panel,#simpleApp .sa-slide-panel[data-panel="workout"],#simpleApp .sa-slide-panel[data-panel="timer"]{background:#121212!important}
+#simpleApp .sa-slide-panel,#simpleApp .sa-slide-panel[data-panel="workout"],
 #simpleApp .sa-slide-panel:before{display:none!important}
 #simpleApp .sa-top{background:rgba(18,18,18,.96)!important;border-bottom:1px solid #282828!important;backdrop-filter:blur(18px)!important}
 #simpleApp .sa-brand{color:#fff!important;letter-spacing:1.5px!important;font-weight:900!important}
@@ -703,14 +702,7 @@ body:has(#simpleApp){background:#121212!important}
 body:has(#simpleApp){background:#080d0b!important}
 #simpleApp .sa-slide-panel,
 #simpleApp .sa-slide-panel[data-panel="workout"],
-#simpleApp .sa-slide-panel[data-panel="timer"]{
- background:
-  radial-gradient(ellipse at 12% 12%,rgba(30,215,96,.085),transparent 38%),
-  radial-gradient(ellipse at 92% 70%,rgba(0,168,126,.07),transparent 42%),
-  linear-gradient(180deg,rgba(8,13,11,.22),rgba(8,13,11,.72))!important;
- background-size:160% 160%!important;
- animation:saPanelGlow 30s ease-in-out infinite alternate;
-}
+
 #simpleApp .sa-slide-panel:before{
  content:"";display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;
  opacity:.13;
@@ -763,7 +755,6 @@ body:has(#simpleApp){background:#080d0b!important}
 <div id="simpleApp">
  <div class="sa-shell">
   <header class="sa-top" id="saHome"><div class="sa-brand">ATHLETIC <span>OS</span></div><span class="sa-status">GYM MODE</span></header>
-  <section class="sa-clock"><div class="sa-time" id="saClock">--:--</div><div class="sa-date" id="saDate">LOADING DATE</div></section>
   <section class="sa-card" id="saTrainingSummary">
    <div class="sa-kicker">TODAY'S TRAINING</div><div class="sa-title" id="saWorkoutName">YOUR WORKOUT</div><div class="sa-focus" id="saWorkoutFocus">One session. One step forward.</div>
    <div class="sa-days" id="saDays"></div>
@@ -771,40 +762,6 @@ body:has(#simpleApp){background:#080d0b!important}
    <div class="sa-progress-copy"><span id="saProgressText">0 sets completed</span><span id="saProgressPct">0%</span></div>
   </section>
   <section class="sa-card" id="saWorkout"><div class="sa-kicker">TODAY'S PLAN</div><div id="simpleExerciseList"></div><button id="saComplete" class="sa-done" type="button">F**K YEAH. DONE!</button><div id="saCompleteNote" class="sa-account">Tick off each set as you finish it. The finish button unlocks when every planned set is checked.</div></section>
-  <section class="sa-card sa-clock-card" id="saClockCard">
-   <div class="sa-kicker">WORKOUT COUNTDOWN</div>
-   <div class="sa-countdown-layout">
-    <div class="sa-dial-wrap">
-     <svg class="sa-dial" viewBox="0 0 240 240" role="img" aria-label="Analogue countdown timer">
-      <circle cx="120" cy="120" r="108" class="dial-ring"/>
-      <circle cx="120" cy="120" r="98" class="dial-inner"/>
-      <g id="saDialTicks"></g>
-      <g id="saDialNumbers"></g>
-      <line id="saMinuteHand" x1="120" y1="120" x2="120" y2="55" class="dial-minute"/>
-      <line id="saSecondHand" x1="120" y1="120" x2="120" y2="35" class="dial-second"/>
-      <circle cx="120" cy="120" r="6" class="dial-pin"/>
-     </svg>
-    </div>
-    <div class="sa-countdown-controls">
-     <div class="sa-countdown-readout" id="saCountdownReadout">01:30</div>
-     <label class="sa-duration-label" for="saDuration">REST TIMER · SECONDS (MAX 2 MIN)</label>
-     <input id="saDuration" class="sa-duration" type="number" min="5" max="120" step="5" value="90"/>
-     <div class="sa-rest-presets" aria-label="Quick rest durations">
-      <button class="sa-mini" type="button" data-rest-seconds="40">40s</button>
-      <button class="sa-mini" type="button" data-rest-seconds="60">60s</button>
-      <button class="sa-mini" type="button" data-rest-seconds="90">90s</button>
-      <button class="sa-mini" type="button" data-rest-seconds="120">2 min</button>
-     </div>
-     <div class="sa-countdown-buttons">
-      <button class="sa-mini sa-start" id="saCountdownStart" type="button">Start</button>
-      <button class="sa-mini" id="saCountdownStop" type="button" disabled>Stop</button>
-      <button class="sa-mini" id="saCountdownReset" type="button">Reset</button>
-     </div>
-     <div class="sa-countdown-hint" id="saCountdownHint">Set your session time, then press Start.</div>
-     <label class="sa-auto-rest"><input id="saAutoRest" type="checkbox" checked> Auto-start rest after a set</label>
-    </div>
-   </div>
-  </section>
   <section class="sa-card" id="saProgress"><div class="sa-kicker">CONSISTENCY</div><div class="sa-stats"><div class="sa-stat"><strong id="saStreak">0 🔥</strong><span>CURRENT STREAK</span></div><div class="sa-stat"><strong id="saBest">0</strong><span>BEST STREAK</span></div></div>
    <div class="sa-progress-tools">
     <div class="sa-progress-heading"><span>STRENGTH SNAPSHOT</span><span id="saPrCount">0 PRs</span></div>
@@ -819,7 +776,7 @@ body:has(#simpleApp){background:#080d0b!important}
    </div></section>
   <section class="sa-card" id="saRewards"><div class="sa-kicker">EARN A REAL-LIFE REWARD</div><div style="font-size:18px;font-weight:850;margin-top:5px" id="saRewardTitle">Your next treat is waiting.</div><div class="sa-focus" id="saRewardText">Build consistency. Keep the reward within your budget.</div><select class="sa-reward-select" id="saRewardChoice" aria-label="Choose your food reward"><option value="Biryani">🍛 Biryani</option><option value="Shawarma">🌯 Shawarma</option><option value="Waffle">🧇 Waffle</option><option value="Your favourite budget treat">⭐ My own budget-friendly treat</option></select><div class="sa-account">7-day milestone: small treat · 14-day milestone: chosen reward · 30-day milestone: bigger treat. You choose what fits your budget.</div></section>
   <section class="sa-card" id="saAccount"><div class="sa-kicker">ACCOUNT & BACKUP</div><div class="sa-account" id="saCloudStatus">Your existing sign-in and cloud sync remain available in the original app data.</div><button class="sa-mini" id="saExport" style="margin-top:12px">Export workout backup</button></section>
-  <footer class="sa-footer">ATHLETIC OS · SHOW UP. DO THE WORK. REPEAT.</footer><nav class="sa-bottom-nav" aria-label="Main navigation"><a class="active" href="#saHome"><span>⌂</span><small>Home</small></a><a href="#saWorkout"><span>▤</span><small>Workout</small></a><a href="#saClockCard"><span>◷</span><small>Timer</small></a><a href="#saProgress"><span>◉</span><small>Progress</small></a></nav>
+  <footer class="sa-footer">ATHLETIC OS · SHOW UP. DO THE WORK. REPEAT.</footer><nav class="sa-bottom-nav" aria-label="Main navigation"><a class="active" href="#saHome"><span>⌂</span><small>Home</small></a><a href="#saWorkout"><span>▤</span><small>Workout</small></a><a href="#saProgress"><span>◉</span><small>Progress</small></a></nav>
  </div>
 </div>
 
@@ -829,29 +786,26 @@ body:has(#simpleApp){background:#080d0b!important}
  if(!root)return;
  const shell=root.querySelector('.sa-shell');
  const top=root.querySelector('.sa-top');
- const clock=root.querySelector('.sa-clock');
  const summary=root.querySelector('#saTrainingSummary');
  const workout=root.querySelector('#saWorkout');
- const timer=root.querySelector('#saClockCard');
  const progress=root.querySelector('#saProgress');
  const rewards=root.querySelector('#saRewards');
  const account=root.querySelector('#saAccount');
  const footer=root.querySelector('.sa-footer');
  const nav=root.querySelector('.sa-bottom-nav');
- if(!shell||!top||!summary||!workout||!timer||!nav)return;
+ if(!shell||!top||!summary||!workout||!nav)return;
  const panels=[];
  const makePanel=(name,items)=>{
   const panel=document.createElement('section');panel.className='sa-slide-panel';panel.dataset.panel=name;
   items.forEach(el=>{if(el)panel.appendChild(el)});
   shell.appendChild(panel);panels.push(panel);
  };
- makePanel('home',[top,clock,summary]);
+ makePanel('home',[top,summary]);
  makePanel('workout',[workout]);
- makePanel('timer',[timer]);
  makePanel('progress',[progress,rewards,account,footer]);
  shell.appendChild(nav);
  const links=[...nav.querySelectorAll('a')];
- const names=['home','workout','timer','progress'];
+ const names=['home','workout','progress'];
  links.forEach((link,i)=>{
   link.href='#';
   link.addEventListener('click',e=>{e.preventDefault();go(i)});
@@ -1133,72 +1087,10 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
  const $=id=>document.getElementById(id);
  const names=['MON','TUE','WED','THU','FRI','SAT','SUN'];
  const dayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
- const clock=()=>{const d=new Date();$('saClock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false});$('saDate').textContent=d.toLocaleDateString([], {weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase()};
- clock();setInterval(clock,1000);
  // Move the original workout controls into the simplified mobile interface.
  const days=$('days'),list=$('exerciseList');
  if(days){days.classList.add('sa-days');$('saDays').appendChild(days)}
  if(list)$('simpleExerciseList').appendChild(list);
- // Short gym-rest countdown timer (default: 90 seconds).
- const tickGroup=$('saDialTicks'),numberGroup=$('saDialNumbers');
- for(let n=0;n<60;n++){
-  const a=n*Math.PI/30-Math.PI/2,major=n%5===0;
-  const r1=major?91:96,r2=104;
-  const x1=120+Math.cos(a)*r1,y1=120+Math.sin(a)*r1,x2=120+Math.cos(a)*r2,y2=120+Math.sin(a)*r2;
-  const line=document.createElementNS('http://www.w3.org/2000/svg','line');
-  line.setAttribute('x1',x1);line.setAttribute('y1',y1);line.setAttribute('x2',x2);line.setAttribute('y2',y2);line.setAttribute('class',major?'dial-tick major':'dial-tick');tickGroup.appendChild(line);
- }
- for(let n=1;n<=12;n++){
-  const a=n*Math.PI/6-Math.PI/2,tx=120+Math.cos(a)*78,ty=120+Math.sin(a)*78;
-  const t=document.createElementNS('http://www.w3.org/2000/svg','text');
-  t.setAttribute('x',tx);t.setAttribute('y',ty+4);t.setAttribute('text-anchor','middle');t.setAttribute('class','dial-number');t.textContent=n;numberGroup.appendChild(t);
- }
- let countdownTotal=90,countdownLeft=90,countdownInterval=null;
- const formatCountdown=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
- function paintCountdown(){
-  $('saCountdownReadout').textContent=formatCountdown(countdownLeft);
-  const elapsed=countdownTotal-countdownLeft;
-  // Hands advance clockwise as elapsed time increases.
-  const minuteAngle=(elapsed/3600)*360;
-  const secondAngle=((elapsed%60)/60)*360;
-  $('saMinuteHand').setAttribute('transform','rotate('+minuteAngle+' 120 120)');
-  $('saSecondHand').setAttribute('transform','rotate('+secondAngle+' 120 120)');
- }
- function stopCountdown(){
-  if(countdownInterval){clearInterval(countdownInterval);countdownInterval=null}
-  $('saCountdownStart').disabled=countdownLeft<=0;
-  $('saCountdownStop').disabled=true;
- }
- $('simpleApp').querySelectorAll('[data-rest-seconds]').forEach(button=>button.addEventListener('click',()=>{
-  if(countdownInterval)return;
-  const seconds=Number(button.dataset.restSeconds);
-  $('saDuration').value=seconds;countdownTotal=seconds;countdownLeft=seconds;
-  $('saCountdownHint').textContent=seconds+' second rest selected. Press Start when ready.';paintCountdown();
- }));
- $('saDuration').addEventListener('change',()=>{
-  if(countdownInterval)return;
-  const seconds=Math.max(5,Math.min(120,Number($('saDuration').value)||90));
-  $('saDuration').value=seconds;countdownTotal=seconds;countdownLeft=countdownTotal;
-  $('saCountdownHint').textContent='Set your session time, then press Start.';paintCountdown();
- });
- $('saCountdownStart').addEventListener('click',()=>{
-  if(countdownInterval||countdownLeft<=0)return;
-  $('saCountdownHint').textContent='Timer running. Stay focused.';
-  $('saCountdownStart').disabled=true;$('saCountdownStop').disabled=false;
-  countdownInterval=setInterval(()=>{
-   countdownLeft=Math.max(0,countdownLeft-1);paintCountdown();
-   if(countdownLeft===0){stopCountdown();$('saCountdownHint').textContent='TIME IS UP. SESSION COMPLETE.';if(navigator.vibrate)navigator.vibrate([180,90,180,90,350])}
-  },1000);
- });
- $('saCountdownStop').addEventListener('click',()=>{
-  if(!countdownInterval)return;
-  stopCountdown();$('saCountdownStart').disabled=false;$('saCountdownHint').textContent='Paused. Press Start to continue.';
- });
- $('saCountdownReset').addEventListener('click',()=>{
-  stopCountdown();countdownTotal=Math.max(5,Math.min(120,Number($('saDuration').value)||90));countdownLeft=countdownTotal;
-  $('saCountdownStart').disabled=false;$('saCountdownHint').textContent='Timer reset. Ready when you are.';paintCountdown();
- });
- paintCountdown();
  const completionStore=()=>{data.simpleCompletions=data.simpleCompletions||{};return data.simpleCompletions};
  const dateKey=()=>todayKey();
  const key=()=>dateKey()+'_'+selected;
@@ -1259,7 +1151,6 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
  // Add clear movement navigation and automatic rest without changing the workout logger.
  function decorateWorkout(){const cards=[...$('simpleExerciseList').querySelectorAll('.exercise')];cards.forEach((card,index)=>{card.dataset.exerciseIndex=index;let nav=card.querySelector('.sa-next-movement');if(!nav){nav=document.createElement('button');nav.type='button';nav.className='sa-next-movement';nav.textContent=index===cards.length-1?'Back to workout top':'Next movement ↓';nav.addEventListener('click',()=>{const next=cards[index+1];(next||$('saWorkout')).scrollIntoView({behavior:'smooth',block:'start'})});card.appendChild(nav)} });}
  decorateWorkout();
- $('simpleExerciseList').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')&&e.target.checked&&$('saAutoRest').checked){if(!$('saCountdownStop').disabled)return;$('saCountdownStart').click()}});
 
  $('saExport').addEventListener('click',()=>{const btn=$('exportData');if(btn)btn.click()});
  // Keep the compact view synchronized with existing render functions and sign-in state.
@@ -1345,8 +1236,8 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
 #simpleApp .sa-weight-entry input{min-width:0;flex:1;padding:11px 12px;background:#080809;border:1px solid #38383d;border-radius:10px;color:#fff;font:inherit}
 #simpleApp .sa-weight-entry button{padding:10px 13px;border:1px solid #6d303a;border-radius:10px;background:#271317;color:#ffdce0;font-size:11px;font-weight:850}
 #simpleApp .sa-weight-history{margin-top:8px}
-#simpleApp .sa-auto-rest{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;color:#aaa;font-size:10px}
-#simpleApp .sa-auto-rest input{accent-color:#ff3040}
+
+
 #simpleApp .sa-celebrate{animation:saCelebrate .85s ease}
 #simpleApp .sa-celebrate .sa-done{animation:saDonePulse .7s ease}
 @keyframes saCelebrate{0%,100%{border-color:#29292e}35%{border-color:#ff5262;box-shadow:0 0 0 2px rgba(255,48,64,.12),0 18px 55px rgba(255,48,64,.12)}}
@@ -1599,4 +1490,11 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
 #simpleApp #simpleExerciseList .progression{color:#d8f8e2!important;border-color:rgba(30,215,96,.35)!important;background:linear-gradient(110deg,rgba(30,215,96,.09),rgba(18,18,18,.9))!important}
 #simpleApp #simpleExerciseList .sa-save-state{display:block;min-height:11px;text-align:right;color:#1ed760;font-size:9px;font-weight:800;letter-spacing:1px}
 #simpleApp #simpleExerciseList .sa-previous-set{font-size:10px;color:#a7b4aa;letter-spacing:.2px}
+</style>
+<style>
+/* Three-tab gym workflow: remove the unused clock/timer footprint. */
+#simpleApp .sa-slide-panel[data-panel="home"]{background:radial-gradient(ellipse at top,#171323 0%,#090a0e 58%)}
+#simpleApp .sa-slide-panel[data-panel="progress"]{background:radial-gradient(ellipse at top,#121820 0%,#090a0e 58%)}
+#simpleApp .sa-bottom-nav a{flex:1;min-width:0;max-width:150px}
+#simpleApp .sa-slide-panel[data-panel="home"]>.sa-card{margin-top:4px}
 </style>
