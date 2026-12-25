@@ -315,6 +315,30 @@ body:has(#simpleApp)>.wrap{display:none!important}
 #simpleExerciseList .demo-link{display:inline-block;margin-top:7px;font-size:11px;color:#c3aaff;text-decoration:none;font-weight:800}
 @media(max-width:390px){#simpleExerciseList .ex-visual>a:first-child{flex-basis:94px;width:94px;height:84px}}
 
+
+/* Analogue session countdown */
+#simpleApp .sa-clock-card{padding:22px}
+#simpleApp .sa-countdown-layout{display:grid;grid-template-columns:minmax(190px,260px) 1fr;align-items:center;gap:clamp(18px,4vw,38px);margin-top:14px}
+#simpleApp .sa-dial-wrap{width:100%;max-width:260px;margin:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.3))}
+#simpleApp .sa-dial{display:block;width:100%;height:auto;overflow:visible}
+#simpleApp .dial-ring{fill:#10121f;stroke:#5d4c8f;stroke-width:2}
+#simpleApp .dial-inner{fill:none;stroke:#29263d;stroke-width:1}
+#simpleApp .dial-tick{stroke:#68617d;stroke-width:1.4;stroke-linecap:round}
+#simpleApp .dial-tick.major{stroke:#c4b1ff;stroke-width:2.8}
+#simpleApp .dial-number{fill:#d9d0f5;font-size:11px;font-weight:700}
+#simpleApp .dial-minute{stroke:#c3aaff;stroke-width:5;stroke-linecap:round}
+#simpleApp .dial-second{stroke:#ffb7ce;stroke-width:2;stroke-linecap:round}
+#simpleApp .dial-pin{fill:#fff}
+#simpleApp .sa-countdown-readout{font-size:clamp(32px,5vw,48px);font-weight:950;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+#simpleApp .sa-duration-label{display:block;font-size:9px;letter-spacing:1.4px;color:var(--sa-muted);font-weight:850;margin:13px 0 6px}
+#simpleApp .sa-duration{width:100%;max-width:130px;padding:10px 12px;border-radius:10px;border:1px solid var(--sa-line);background:#0e1018;color:white;font-weight:800}
+#simpleApp .sa-countdown-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#simpleApp .sa-countdown-buttons button{min-width:72px;padding:11px 15px}
+#simpleApp .sa-countdown-buttons .sa-start{background:#8b6ce0;border-color:#a98cf6;color:#fff}
+#simpleApp .sa-countdown-buttons button:disabled{opacity:.4;cursor:not-allowed}
+#simpleApp .sa-countdown-hint{font-size:11px;color:var(--sa-muted);margin-top:10px;line-height:1.4}
+@media(max-width:520px){#simpleApp .sa-countdown-layout{grid-template-columns:minmax(0,1fr);gap:14px}#simpleApp .sa-dial-wrap{max-width:220px}#simpleApp .sa-countdown-controls{text-align:center}#simpleApp .sa-duration{max-width:100px}#simpleApp .sa-countdown-buttons{justify-content:center}}
+
 </style></head><body>
 <div id="simpleApp">
  <div class="sa-shell">
@@ -327,7 +351,33 @@ body:has(#simpleApp)>.wrap{display:none!important}
    <div class="sa-progress-copy"><span id="saProgressText">0 sets completed</span><span id="saProgressPct">0%</span></div>
   </section>
   <section class="sa-card"><div class="sa-kicker">TODAY'S PLAN</div><div id="simpleExerciseList"></div><button id="saComplete" class="sa-done" type="button">F**K YEAH. DONE!</button><div id="saCompleteNote" class="sa-account">Tick off each set as you finish it. The finish button unlocks when every planned set is checked.</div></section>
-  <section class="sa-card"><div class="sa-timer-row"><div><div class="sa-kicker">REST TIMER</div><div class="sa-timer" id="saTimer"></div></div><div class="sa-timer-actions"><button class="sa-mini" id="saTimerStart">Start</button><button class="sa-mini" id="saTimerReset">Reset</button></div></div></section>
+  <section class="sa-card sa-clock-card">
+   <div class="sa-kicker">WORKOUT COUNTDOWN</div>
+   <div class="sa-countdown-layout">
+    <div class="sa-dial-wrap">
+     <svg class="sa-dial" viewBox="0 0 240 240" role="img" aria-label="Analogue countdown timer">
+      <circle cx="120" cy="120" r="108" class="dial-ring"/>
+      <circle cx="120" cy="120" r="98" class="dial-inner"/>
+      <g id="saDialTicks"></g>
+      <g id="saDialNumbers"></g>
+      <line id="saMinuteHand" x1="120" y1="120" x2="120" y2="55" class="dial-minute"/>
+      <line id="saSecondHand" x1="120" y1="120" x2="120" y2="35" class="dial-second"/>
+      <circle cx="120" cy="120" r="6" class="dial-pin"/>
+     </svg>
+    </div>
+    <div class="sa-countdown-controls">
+     <div class="sa-countdown-readout" id="saCountdownReadout">30:00</div>
+     <label class="sa-duration-label" for="saDuration">DURATION · MINUTES</label>
+     <input id="saDuration" class="sa-duration" type="number" min="1" max="180" step="1" value="30"/>
+     <div class="sa-countdown-buttons">
+      <button class="sa-mini sa-start" id="saCountdownStart" type="button">Start</button>
+      <button class="sa-mini" id="saCountdownStop" type="button" disabled>Stop</button>
+      <button class="sa-mini" id="saCountdownReset" type="button">Reset</button>
+     </div>
+     <div class="sa-countdown-hint" id="saCountdownHint">Set your session time, then press Start.</div>
+    </div>
+   </div>
+  </section>
   <section class="sa-card"><div class="sa-kicker">CONSISTENCY</div><div class="sa-stats"><div class="sa-stat"><strong id="saStreak">0 🔥</strong><span>CURRENT STREAK</span></div><div class="sa-stat"><strong id="saBest">0</strong><span>BEST STREAK</span></div></div></section>
   <section class="sa-card"><div class="sa-kicker">EARN A REAL-LIFE REWARD</div><div style="font-size:18px;font-weight:850;margin-top:5px" id="saRewardTitle">Your next treat is waiting.</div><div class="sa-focus" id="saRewardText">Build consistency. Keep the reward within your budget.</div><select class="sa-reward-select" id="saRewardChoice" aria-label="Choose your food reward"><option value="Biryani">🍛 Biryani</option><option value="Shawarma">🌯 Shawarma</option><option value="Waffle">🧇 Waffle</option><option value="Your favourite budget treat">⭐ My own budget-friendly treat</option></select><div class="sa-account">7-day milestone: small treat · 14-day milestone: chosen reward · 30-day milestone: bigger treat. You choose what fits your budget.</div></section>
   <section class="sa-card"><div class="sa-kicker">YOUR PHYSIQUE EVOLUTION</div><div style="font-size:18px;font-weight:850;margin:5px 0 12px">LEAN HUNTER · NOT BULK</div><div class="sa-avatar"><div><div class="sa-avatar-mark">◈</div><p>Your interactive 3D body model comes next. I need front and side reference photos to build a model based on your actual proportions—not a random bodybuilder avatar.</p></div></div></section>
@@ -597,11 +647,59 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
  const days=$('days'),list=$('exerciseList');
  if(days){days.classList.add('sa-days');$('saDays').appendChild(days)}
  if(list)$('simpleExerciseList').appendChild(list);
- const timer=$('timer'),start=$('startTimer'),stop=$('stopTimer');
- if(timer){timer.classList.add('sa-timer');$('saTimer').appendChild(timer)}
- if(start){start.classList.add('sa-mini');start.textContent='Start';$('saTimerStart').appendChild(start)}
- if(stop){stop.classList.add('sa-mini');stop.textContent='Reset';$('saTimerReset').appendChild(stop)}
- // Keep the original timer handlers and state intact; only move their controls.
+ // Standalone analogue countdown timer (default: 30 minutes).
+ const tickGroup=$('saDialTicks'),numberGroup=$('saDialNumbers');
+ for(let n=0;n<60;n++){
+  const a=n*Math.PI/30-Math.PI/2,major=n%5===0;
+  const r1=major?91:96,r2=104;
+  const x1=120+Math.cos(a)*r1,y1=120+Math.sin(a)*r1,x2=120+Math.cos(a)*r2,y2=120+Math.sin(a)*r2;
+  const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1',x1);line.setAttribute('y1',y1);line.setAttribute('x2',x2);line.setAttribute('y2',y2);line.setAttribute('class',major?'dial-tick major':'dial-tick');tickGroup.appendChild(line);
+ }
+ for(let n=1;n<=12;n++){
+  const a=n*Math.PI/6-Math.PI/2,tx=120+Math.cos(a)*78,ty=120+Math.sin(a)*78;
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+  t.setAttribute('x',tx);t.setAttribute('y',ty+4);t.setAttribute('text-anchor','middle');t.setAttribute('class','dial-number');t.textContent=n;numberGroup.appendChild(t);
+ }
+ let countdownTotal=1800,countdownLeft=1800,countdownInterval=null;
+ const formatCountdown=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+ function paintCountdown(){
+  $('saCountdownReadout').textContent=formatCountdown(countdownLeft);
+  const elapsed=countdownTotal-countdownLeft;
+  const minuteAngle=(countdownLeft/3600)*360;
+  const secondAngle=((countdownLeft%60)/60)*360;
+  $('saMinuteHand').setAttribute('transform','rotate('+minuteAngle+' 120 120)');
+  $('saSecondHand').setAttribute('transform','rotate('+secondAngle+' 120 120)');
+ }
+ function stopCountdown(){
+  if(countdownInterval){clearInterval(countdownInterval);countdownInterval=null}
+  $('saCountdownStart').disabled=countdownLeft<=0;
+  $('saCountdownStop').disabled=true;
+ }
+ $('saDuration').addEventListener('change',()=>{
+  if(countdownInterval)return;
+  const mins=Math.max(1,Math.min(180,Number($('saDuration').value)||30));
+  $('saDuration').value=mins;countdownTotal=mins*60;countdownLeft=countdownTotal;
+  $('saCountdownHint').textContent='Set your session time, then press Start.';paintCountdown();
+ });
+ $('saCountdownStart').addEventListener('click',()=>{
+  if(countdownInterval||countdownLeft<=0)return;
+  $('saCountdownHint').textContent='Timer running. Stay focused.';
+  $('saCountdownStart').disabled=true;$('saCountdownStop').disabled=false;
+  countdownInterval=setInterval(()=>{
+   countdownLeft=Math.max(0,countdownLeft-1);paintCountdown();
+   if(countdownLeft===0){stopCountdown();$('saCountdownHint').textContent='TIME IS UP. SESSION COMPLETE.';if(navigator.vibrate)navigator.vibrate([180,90,180,90,350])}
+  },1000);
+ });
+ $('saCountdownStop').addEventListener('click',()=>{
+  if(!countdownInterval)return;
+  stopCountdown();$('saCountdownStart').disabled=false;$('saCountdownHint').textContent='Paused. Press Start to continue.';
+ });
+ $('saCountdownReset').addEventListener('click',()=>{
+  stopCountdown();countdownTotal=Math.max(1,Math.min(180,Number($('saDuration').value)||30))*60;countdownLeft=countdownTotal;
+  $('saCountdownStart').disabled=false;$('saCountdownHint').textContent='Timer reset. Ready when you are.';paintCountdown();
+ });
+ paintCountdown();
  const completionStore=()=>{data.simpleCompletions=data.simpleCompletions||{};return data.simpleCompletions};
  const dateKey=()=>todayKey();
  const key=()=>dateKey()+'_'+selected;
