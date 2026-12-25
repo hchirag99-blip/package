@@ -672,10 +672,18 @@ html,body{height:100%;min-height:100%;overflow:hidden}
       <button class="sa-mini" id="saCountdownReset" type="button">Reset</button>
      </div>
      <div class="sa-countdown-hint" id="saCountdownHint">Set your session time, then press Start.</div>
+     <label class="sa-auto-rest"><input id="saAutoRest" type="checkbox" checked> Auto-start rest after a set</label>
     </div>
    </div>
   </section>
-  <section class="sa-card" id="saProgress"><div class="sa-kicker">CONSISTENCY</div><div class="sa-stats"><div class="sa-stat"><strong id="saStreak">0 🔥</strong><span>CURRENT STREAK</span></div><div class="sa-stat"><strong id="saBest">0</strong><span>BEST STREAK</span></div></div></section>
+  <section class="sa-card" id="saProgress"><div class="sa-kicker">CONSISTENCY</div><div class="sa-stats"><div class="sa-stat"><strong id="saStreak">0 🔥</strong><span>CURRENT STREAK</span></div><div class="sa-stat"><strong id="saBest">0</strong><span>BEST STREAK</span></div></div>
+   <div class="sa-progress-tools">
+    <div class="sa-progress-heading"><span>STRENGTH SNAPSHOT</span><span id="saPrCount">0 PRs</span></div>
+    <div id="saPrList" class="sa-pr-list"><span class="sa-muted">Log your sets to build your strength history.</span></div>
+    <div class="sa-progress-heading"><span>BODY-WEIGHT CHECK-IN</span><span id="saLatestWeight">No entry yet</span></div>
+    <div class="sa-weight-entry"><input id="saWeightInput" type="number" min="20" max="300" step="0.1" inputmode="decimal" placeholder="Weight in kg" aria-label="Body weight in kilograms"><button id="saSaveWeight" type="button">Log weight</button></div>
+    <div id="saWeightHistory" class="sa-weight-history">A weekly trend is more useful than daily fluctuations.</div>
+   </div></section>
   <section class="sa-card" id="saRewards"><div class="sa-kicker">EARN A REAL-LIFE REWARD</div><div style="font-size:18px;font-weight:850;margin-top:5px" id="saRewardTitle">Your next treat is waiting.</div><div class="sa-focus" id="saRewardText">Build consistency. Keep the reward within your budget.</div><select class="sa-reward-select" id="saRewardChoice" aria-label="Choose your food reward"><option value="Biryani">🍛 Biryani</option><option value="Shawarma">🌯 Shawarma</option><option value="Waffle">🧇 Waffle</option><option value="Your favourite budget treat">⭐ My own budget-friendly treat</option></select><div class="sa-account">7-day milestone: small treat · 14-day milestone: chosen reward · 30-day milestone: bigger treat. You choose what fits your budget.</div></section>
   <section class="sa-card" id="saAccount"><div class="sa-kicker">ACCOUNT & BACKUP</div><div class="sa-account" id="saCloudStatus">Your existing sign-in and cloud sync remain available in the original app data.</div><button class="sa-mini" id="saExport" style="margin-top:12px">Export workout backup</button></section>
   <footer class="sa-footer">ATHLETIC OS · SHOW UP. DO THE WORK. REPEAT.</footer><nav class="sa-bottom-nav" aria-label="Main navigation"><a class="active" href="#saHome"><span>⌂</span><small>Home</small></a><a href="#saWorkout"><span>▤</span><small>Workout</small></a><a href="#saClockCard"><span>◷</span><small>Timer</small></a><a href="#saProgress"><span>◉</span><small>Progress</small></a></nav>
@@ -1089,6 +1097,13 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
   $('saRewardTitle').textContent=next+'-day streak reward';
   $('saRewardText').textContent=Math.max(0,next-st.current)+' more completed training day'+(next-st.current===1?'':'s')+' until your next treat.';
   $('saRewardChoice').value=data.foodReward||'Biryani';
+  // Strength snapshot and body-weight history are stored in the existing workout data.
+  const bestByLift={};Object.entries(data.sessions||{}).forEach(([sessionKey,rows])=>{const day=Number(sessionKey.split('_')[1]);const plan=plans[day];if(!plan)return;plan.ex.forEach((ex,ei)=>{for(let si=0;si<ex[1];si++){const row=rows[ei+'_'+si];const weight=Number(row?.weight);if(weight>0&&row?.done){bestByLift[ex[0]]=Math.max(bestByLift[ex[0]]||0,weight)}}})});
+  const prEntries=Object.entries(bestByLift).sort((a,b)=>b[1]-a[1]).slice(0,4);$('saPrCount').textContent=Object.keys(bestByLift).length+' lifts logged';
+  $('saPrList').innerHTML=prEntries.length?prEntries.map(([lift,weight])=>'<div class="sa-pr-row"><span>'+lift+'</span><b>'+weight+' kg</b></div>').join(''):'<span class="sa-muted">Complete sets with weights to see your strongest lifts here.</span>';
+  const weighIns=(data.weights||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));const latest=weighIns[weighIns.length-1];
+  $('saLatestWeight').textContent=latest?Number(latest.value).toFixed(1)+' kg':'No entry yet';
+  $('saWeightHistory').textContent=weighIns.length?weighIns.slice(-4).reverse().map(x=>x.date+' · '+Number(x.value).toFixed(1)+' kg').join('  /  '):'A weekly trend is more useful than daily fluctuations.';
   $('saCloudStatus').textContent=cloudUser?'Signed in · your existing cloud sync is active.':'Local workout storage active. Sign-in and sync are retained in your existing app data.';
  }
  // Day buttons are the original controls, so the original workout logic remains authoritative.
@@ -1099,12 +1114,19 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
   if(!total||done!==total)return;
   completionStore()[key()]=true;save();refresh();
   $('saCompleteNote').textContent='F**K YEAH. SESSION LOCKED IN. Go recover.';
+  $('saWorkout').classList.remove('sa-celebrate');void $('saWorkout').offsetWidth;$('saWorkout').classList.add('sa-celebrate');setTimeout(()=>$('saWorkout').classList.remove('sa-celebrate'),1100);
   if(navigator.vibrate)navigator.vibrate([80,50,180]);
  });
+ $('saSaveWeight').addEventListener('click',()=>{const value=Number($('saWeightInput').value);if(!Number.isFinite(value)||value<20||value>300){$('saWeightInput').focus();return}data.weights=data.weights||[];data.weights.push({date:todayKey(),value});save();$('saWeightInput').value='';refresh()});
  $('saRewardChoice').addEventListener('change',e=>{data.foodReward=e.target.value;save();refresh()});
+ // Add clear movement navigation and automatic rest without changing the workout logger.
+ function decorateWorkout(){const cards=[...$('simpleExerciseList').querySelectorAll('.exercise')];cards.forEach((card,index)=>{card.dataset.exerciseIndex=index;let nav=card.querySelector('.sa-next-movement');if(!nav){nav=document.createElement('button');nav.type='button';nav.className='sa-next-movement';nav.textContent=index===cards.length-1?'Back to workout top':'Next movement ↓';nav.addEventListener('click',()=>{const next=cards[index+1];(next||$('saWorkout')).scrollIntoView({behavior:'smooth',block:'start'})});card.appendChild(nav)} });}
+ decorateWorkout();
+ $('simpleExerciseList').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')&&e.target.checked&&$('saAutoRest').checked){if(!$('saCountdownStop').disabled)return;$('saCountdownStart').click()}});
+
  $('saExport').addEventListener('click',()=>{const btn=$('exportData');if(btn)btn.click()});
  // Keep the compact view synchronized with existing render functions and sign-in state.
- const oldRender=renderWorkout;window.renderWorkout=function(){oldRender();setTimeout(refresh,0)};
+ const oldRender=renderWorkout;window.renderWorkout=function(){oldRender();decorateWorkout();setTimeout(refresh,0)};
  const oldDays=renderDays;window.renderDays=function(){oldDays();setTimeout(refresh,0)};
  const oldMetrics=updateMetrics;window.updateMetrics=function(){oldMetrics();setTimeout(refresh,0)};
  refresh();
@@ -1160,6 +1182,39 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
 #simpleExerciseList .ex-meta{display:block!important;font-size:11px;color:#aaa;margin-top:5px}
 #simpleExerciseList .exercise{padding:12px!important}
 @media(max-width:390px){#simpleExerciseList .ex-visual>a:first-child{flex-basis:88px;width:88px;height:78px}}
+</style>
+
+<style>
+/* ATHLETIC OS 2.0 — premium training surfaces and useful progression feedback */
+#simpleApp .sa-card{background:linear-gradient(155deg,#141416 0%,#0c0c0e 78%)!important;border-color:#29292e!important;box-shadow:0 14px 34px rgba(0,0,0,.28)!important}
+#simpleApp #saTrainingSummary{background:radial-gradient(ellipse at 90% 0%,rgba(214,41,118,.16),transparent 48%),linear-gradient(120deg,#171316,#0d0d0f 70%)!important;border-color:#3c252f!important}
+#simpleApp .sa-brand{letter-spacing:1.8px;font-weight:950}
+#simpleApp .sa-status{letter-spacing:1.5px}
+#simpleApp .sa-title{font-weight:950;letter-spacing:-1.4px}
+#simpleExerciseList .ex-meta{display:block!important;color:#b4b4b9!important;font-size:11px!important;line-height:1.5;margin-top:5px}
+#simpleExerciseList .progression{display:block!important;background:#151113!important;border-color:#4a252d!important;color:#f0c6cc!important;font-size:11px;line-height:1.5}
+#simpleExerciseList .ex-visual{padding:10px!important}
+#simpleExerciseList .visual-tag{color:#ff7180!important}
+#simpleExerciseList .demo-link{color:#ff8792!important}
+#simpleExerciseList .sa-next-movement{width:100%;margin-top:11px;padding:10px 12px;border-radius:10px;border:1px solid #383034;background:#181416;color:#f6dce0;font-size:11px;font-weight:800}
+#simpleExerciseList .set.done{box-shadow:inset 0 0 0 1px rgba(255,48,64,.18)}
+#simpleApp .sa-progress-tools{margin-top:18px;padding-top:16px;border-top:1px solid #29292e}
+#simpleApp .sa-progress-heading{display:flex;justify-content:space-between;gap:8px;margin:15px 0 9px;color:#b7b7bd;font-size:9px;letter-spacing:1.3px;font-weight:850}
+#simpleApp .sa-pr-list{display:grid;gap:7px}
+#simpleApp .sa-pr-row{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;background:#09090a;border:1px solid #252529;border-radius:9px;font-size:11px;color:#ddd}
+#simpleApp .sa-pr-row b{color:#ff8792;white-space:nowrap}
+#simpleApp .sa-muted,#simpleApp .sa-weight-history{font-size:10px;line-height:1.5;color:#888}
+#simpleApp .sa-weight-entry{display:flex;gap:8px}
+#simpleApp .sa-weight-entry input{min-width:0;flex:1;padding:11px 12px;background:#080809;border:1px solid #38383d;border-radius:10px;color:#fff;font:inherit}
+#simpleApp .sa-weight-entry button{padding:10px 13px;border:1px solid #6d303a;border-radius:10px;background:#271317;color:#ffdce0;font-size:11px;font-weight:850}
+#simpleApp .sa-weight-history{margin-top:8px}
+#simpleApp .sa-auto-rest{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;color:#aaa;font-size:10px}
+#simpleApp .sa-auto-rest input{accent-color:#ff3040}
+#simpleApp .sa-celebrate{animation:saCelebrate .85s ease}
+#simpleApp .sa-celebrate .sa-done{animation:saDonePulse .7s ease}
+@keyframes saCelebrate{0%,100%{border-color:#29292e}35%{border-color:#ff5262;box-shadow:0 0 0 2px rgba(255,48,64,.12),0 18px 55px rgba(255,48,64,.12)}}
+@keyframes saDonePulse{0%{transform:scale(1)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#simpleApp .sa-celebrate,#simpleApp .sa-celebrate .sa-done{animation:none!important}}
 </style>
 
 </body></html>
