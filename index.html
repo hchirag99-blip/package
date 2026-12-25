@@ -339,10 +339,58 @@ body:has(#simpleApp)>.wrap{display:none!important}
 #simpleApp .sa-countdown-hint{font-size:11px;color:var(--sa-muted);margin-top:10px;line-height:1.4}
 @media(max-width:520px){#simpleApp .sa-countdown-layout{grid-template-columns:minmax(0,1fr);gap:14px}#simpleApp .sa-dial-wrap{max-width:220px}#simpleApp .sa-countdown-controls{text-align:center}#simpleApp .sa-duration{max-width:100px}#simpleApp .sa-countdown-buttons{justify-content:center}}
 
+#simpleApp{padding:0 0 calc(86px + env(safe-area-inset-bottom));background:#090a0e;color:#f5f5f7}
+#simpleApp .sa-shell{width:min(100%,1120px);margin:0 auto;padding:0 26px;display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:24px;align-items:start}
+#simpleApp .sa-top{grid-column:1/-1;position:sticky;top:0;z-index:20;background:rgba(9,10,14,.94);backdrop-filter:blur(18px);margin:0 -26px;padding:16px 26px;border-bottom:1px solid #252630}
+#simpleApp .sa-brand{font-size:18px;letter-spacing:1.8px}
+#simpleApp .sa-status{border-color:#3b344c;background:#17131f;color:#c7aaff}
+#simpleApp .sa-clock{grid-column:1/-1;display:flex;align-items:end;justify-content:space-between;padding:22px 0 16px}
+#simpleApp .sa-time{font-size:clamp(34px,5vw,48px);letter-spacing:-2px}
+#simpleApp .sa-date{margin:0 0 6px;font-size:11px}
+#simpleApp .sa-card{margin:0 0 18px;padding:20px;background:#111218;border:1px solid #282a34;border-radius:18px;box-shadow:0 8px 26px rgba(0,0,0,.16)}
+#simpleApp .sa-card:nth-of-type(1){grid-column:1/-1;background:linear-gradient(110deg,#17131f,#111218 55%,#17131f);border-color:#3a304b}
+#simpleApp .sa-card:nth-of-type(2){grid-column:1;grid-row:4/span 3}
+#simpleApp .sa-clock-card{grid-column:2;grid-row:4}
+#simpleApp .sa-card#saProgress{grid-column:2;grid-row:5}
+#simpleApp .sa-card:nth-of-type(5){grid-column:2;grid-row:6}
+#simpleApp .sa-card:nth-of-type(6){grid-column:1;grid-row:7}
+#simpleApp .sa-card:nth-of-type(7){grid-column:2;grid-row:7}
+#simpleApp .sa-kicker{color:#aaa8b6;font-size:10px;letter-spacing:1.7px}
+#simpleApp .sa-title{font-size:clamp(28px,4vw,38px);letter-spacing:-1.2px}
+#simpleApp .sa-focus{font-size:13px;color:#b7b5c2}
+#simpleApp .sa-days{gap:9px;padding:16px 0 8px}
+#simpleApp .sa-days .day{flex:1 0 70px;min-height:62px;background:#191a22;border:1px solid #30313c;border-radius:13px}
+#simpleApp .sa-days .day.active{background:#322344;border-color:#b18be9;box-shadow:0 0 0 1px #b18be955}
+#simpleApp .sa-progress{height:6px;background:#2a2932}
+#simpleApp .sa-progress span{background:linear-gradient(90deg,#a36de4,#ed9bd2)}
+#simpleExerciseList .exercise{background:#171820!important;border:1px solid #2d2e39!important;border-radius:16px!important;padding:15px!important;margin:12px 0!important}
+#simpleExerciseList .ex-name{font-size:16px!important}
+#simpleExerciseList .ex-visual{display:flex!important;gap:14px;align-items:center;background:#101117!important;border:1px solid #292a35!important;border-radius:13px!important}
+#simpleExerciseList .ex-visual>a:first-child{flex:0 0 132px;width:132px;height:112px;border-radius:10px;overflow:hidden}
+#simpleExerciseList .ex-visual>a:first-child img{width:100%;height:100%;object-fit:cover}
+#simpleExerciseList .sets{gap:8px}
+#simpleExerciseList .set{background:#101117;border-color:#343541;border-radius:12px;min-height:48px}
+#simpleExerciseList .set.done{background:#241b31;border-color:#956bd0}
+#simpleApp .sa-clock-card{align-self:start}
+#simpleApp .sa-countdown-layout{grid-template-columns:minmax(0,1fr);gap:8px}
+#simpleApp .sa-dial-wrap{max-width:210px}
+#simpleApp .sa-countdown-controls{text-align:center}
+#simpleApp .sa-countdown-buttons{justify-content:center}
+#simpleApp .sa-stats{gap:9px}
+#simpleApp .sa-stat{background:#181922;border-color:#30313c;border-radius:14px}
+#simpleApp .sa-stat strong{font-size:28px}
+#simpleApp .sa-bottom-nav{position:fixed;z-index:50;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);padding:9px 18px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:10px;background:rgba(16,17,23,.96);border:1px solid #30313b;border-bottom:0;border-radius:18px 18px 0 0;backdrop-filter:blur(18px);box-shadow:0 -8px 30px rgba(0,0,0,.28)}
+#simpleApp .sa-bottom-nav a{min-width:62px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#898995;text-decoration:none;padding:5px 12px;border-radius:12px}
+#simpleApp .sa-bottom-nav a span{font-size:21px;line-height:1.1}
+#simpleApp .sa-bottom-nav a small{font-size:10px;font-weight:700}
+#simpleApp .sa-bottom-nav a.active{color:#d6b8ff;background:#2a2038}
+#simpleApp .sa-footer{grid-column:1/-1;padding:14px 0}
+@media(max-width:760px){#simpleApp .sa-shell{display:flex;flex-direction:column;width:100%;padding:0 14px}#simpleApp .sa-top{width:calc(100% + 28px);margin:0 -14px;padding:14px 16px}#simpleApp .sa-clock{width:100%;padding:20px 0 14px}#simpleApp .sa-card{width:100%;padding:16px;margin-bottom:13px;border-radius:16px}#simpleApp .sa-card:nth-of-type(n){grid-column:auto;grid-row:auto}#simpleExerciseList .ex-visual>a:first-child{flex-basis:112px;width:112px;height:96px}#simpleApp .sa-bottom-nav{width:100%;border-radius:15px 15px 0 0}}
+@media(min-width:761px){#simpleApp .sa-clock-card{position:sticky;top:94px}}
 </style></head><body>
 <div id="simpleApp">
  <div class="sa-shell">
-  <header class="sa-top"><div class="sa-brand">ATHLETIC <span>OS</span></div><span class="sa-status">GYM MODE</span></header>
+  <header class="sa-top" id="saHome"><div class="sa-brand">ATHLETIC <span>OS</span></div><span class="sa-status">GYM MODE</span></header>
   <section class="sa-clock"><div class="sa-time" id="saClock">--:--</div><div class="sa-date" id="saDate">LOADING DATE</div></section>
   <section class="sa-card">
    <div class="sa-kicker">TODAY'S TRAINING</div><div class="sa-title" id="saWorkoutName">YOUR WORKOUT</div><div class="sa-focus" id="saWorkoutFocus">One session. One step forward.</div>
@@ -351,7 +399,7 @@ body:has(#simpleApp)>.wrap{display:none!important}
    <div class="sa-progress-copy"><span id="saProgressText">0 sets completed</span><span id="saProgressPct">0%</span></div>
   </section>
   <section class="sa-card"><div class="sa-kicker">TODAY'S PLAN</div><div id="simpleExerciseList"></div><button id="saComplete" class="sa-done" type="button">F**K YEAH. DONE!</button><div id="saCompleteNote" class="sa-account">Tick off each set as you finish it. The finish button unlocks when every planned set is checked.</div></section>
-  <section class="sa-card sa-clock-card">
+  <section class="sa-card sa-clock-card" id="saClockCard">
    <div class="sa-kicker">WORKOUT COUNTDOWN</div>
    <div class="sa-countdown-layout">
     <div class="sa-dial-wrap">
@@ -378,11 +426,11 @@ body:has(#simpleApp)>.wrap{display:none!important}
     </div>
    </div>
   </section>
-  <section class="sa-card"><div class="sa-kicker">CONSISTENCY</div><div class="sa-stats"><div class="sa-stat"><strong id="saStreak">0 🔥</strong><span>CURRENT STREAK</span></div><div class="sa-stat"><strong id="saBest">0</strong><span>BEST STREAK</span></div></div></section>
+  <section class="sa-card" id="saProgress"><div class="sa-kicker">CONSISTENCY</div><div class="sa-stats"><div class="sa-stat"><strong id="saStreak">0 🔥</strong><span>CURRENT STREAK</span></div><div class="sa-stat"><strong id="saBest">0</strong><span>BEST STREAK</span></div></div></section>
   <section class="sa-card"><div class="sa-kicker">EARN A REAL-LIFE REWARD</div><div style="font-size:18px;font-weight:850;margin-top:5px" id="saRewardTitle">Your next treat is waiting.</div><div class="sa-focus" id="saRewardText">Build consistency. Keep the reward within your budget.</div><select class="sa-reward-select" id="saRewardChoice" aria-label="Choose your food reward"><option value="Biryani">🍛 Biryani</option><option value="Shawarma">🌯 Shawarma</option><option value="Waffle">🧇 Waffle</option><option value="Your favourite budget treat">⭐ My own budget-friendly treat</option></select><div class="sa-account">7-day milestone: small treat · 14-day milestone: chosen reward · 30-day milestone: bigger treat. You choose what fits your budget.</div></section>
   <section class="sa-card"><div class="sa-kicker">YOUR PHYSIQUE EVOLUTION</div><div style="font-size:18px;font-weight:850;margin:5px 0 12px">LEAN HUNTER · NOT BULK</div><div class="sa-avatar"><div><div class="sa-avatar-mark">◈</div><p>Your interactive 3D body model comes next. I need front and side reference photos to build a model based on your actual proportions—not a random bodybuilder avatar.</p></div></div></section>
   <section class="sa-card"><div class="sa-kicker">ACCOUNT & BACKUP</div><div class="sa-account" id="saCloudStatus">Your existing sign-in and cloud sync remain available in the original app data.</div><button class="sa-mini" id="saExport" style="margin-top:12px">Export workout backup</button></section>
-  <footer class="sa-footer">ATHLETIC OS · SHOW UP. DO THE WORK. REPEAT.</footer>
+  <footer class="sa-footer">ATHLETIC OS · SHOW UP. DO THE WORK. REPEAT.</footer><nav class="sa-bottom-nav" aria-label="Main navigation"><a class="active" href="#saHome"><span>⌂</span><small>Home</small></a><a href="#saWorkout"><span>▤</span><small>Workout</small></a><a href="#saClockCard"><span>◷</span><small>Timer</small></a><a href="#saProgress"><span>◉</span><small>Progress</small></a></nav>
  </div>
 </div>
 <main class="wrap">
