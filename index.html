@@ -683,6 +683,10 @@ html,body{height:100%;min-height:100%;overflow:hidden}
     <div class="sa-progress-heading"><span>BODY-WEIGHT CHECK-IN</span><span id="saLatestWeight">No entry yet</span></div>
     <div class="sa-weight-entry"><input id="saWeightInput" type="number" min="20" max="300" step="0.1" inputmode="decimal" placeholder="Weight in kg" aria-label="Body weight in kilograms"><button id="saSaveWeight" type="button">Log weight</button></div>
     <div id="saWeightHistory" class="sa-weight-history">A weekly trend is more useful than daily fluctuations.</div>
+    <div class="sa-progress-heading"><span>PROGRESS PHOTOS</span><span>DEVICE ONLY</span></div>
+    <label class="sa-photo-add" for="saPhotoInput">＋ Add progress photo</label>
+    <input id="saPhotoInput" type="file" accept="image/*" capture="environment" hidden>
+    <div id="saPhotoGallery" class="sa-photo-gallery"><span class="sa-muted">Optional. Photos stay on this device and are not uploaded to your account.</span></div>
    </div></section>
   <section class="sa-card" id="saRewards"><div class="sa-kicker">EARN A REAL-LIFE REWARD</div><div style="font-size:18px;font-weight:850;margin-top:5px" id="saRewardTitle">Your next treat is waiting.</div><div class="sa-focus" id="saRewardText">Build consistency. Keep the reward within your budget.</div><select class="sa-reward-select" id="saRewardChoice" aria-label="Choose your food reward"><option value="Biryani">🍛 Biryani</option><option value="Shawarma">🌯 Shawarma</option><option value="Waffle">🧇 Waffle</option><option value="Your favourite budget treat">⭐ My own budget-friendly treat</option></select><div class="sa-account">7-day milestone: small treat · 14-day milestone: chosen reward · 30-day milestone: bigger treat. You choose what fits your budget.</div></section>
   <section class="sa-card" id="saAccount"><div class="sa-kicker">ACCOUNT & BACKUP</div><div class="sa-account" id="saCloudStatus">Your existing sign-in and cloud sync remain available in the original app data.</div><button class="sa-mini" id="saExport" style="margin-top:12px">Export workout backup</button></section>
@@ -1118,6 +1122,12 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
   if(navigator.vibrate)navigator.vibrate([80,50,180]);
  });
  $('saSaveWeight').addEventListener('click',()=>{const value=Number($('saWeightInput').value);if(!Number.isFinite(value)||value<20||value>300){$('saWeightInput').focus();return}data.weights=data.weights||[];data.weights.push({date:todayKey(),value});save();$('saWeightInput').value='';refresh()});
+ const photoStoreKey='athleticOS_progress_photos_v1';
+ function readPhotos(){try{return JSON.parse(localStorage.getItem(photoStoreKey)||'[]')}catch(_){return[]}}
+ function paintPhotos(){const photos=readPhotos();$('saPhotoGallery').innerHTML=photos.length?photos.map((p,i)=>'<div class="sa-photo-item"><a href="'+p.image+'" target="_blank" rel="noopener"><img src="'+p.image+'" alt="Progress photo from '+p.date+'"></a><span>'+p.date+'</span><button type="button" data-remove-photo="'+i+'" aria-label="Delete progress photo">×</button></div>').join(''):'<span class="sa-muted">Optional. Photos stay on this device and are not uploaded to your account.</span>'}
+ $('saPhotoInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){e.target.value='';return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,640/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const image=canvas.toDataURL('image/jpeg',.62);try{const photos=readPhotos();photos.push({date:todayKey(),image});localStorage.setItem(photoStoreKey,JSON.stringify(photos.slice(-6)));paintPhotos()}catch(_){$('saPhotoGallery').textContent='Storage is full. Delete an older photo and try again.'}};img.src=reader.result};reader.readAsDataURL(file);e.target.value=''});
+ $('saPhotoGallery').addEventListener('click',e=>{const btn=e.target.closest('[data-remove-photo]');if(!btn)return;const photos=readPhotos();photos.splice(Number(btn.dataset.removePhoto),1);localStorage.setItem(photoStoreKey,JSON.stringify(photos));paintPhotos()});
+ paintPhotos();
  $('saRewardChoice').addEventListener('change',e=>{data.foodReward=e.target.value;save();refresh()});
  // Add clear movement navigation and automatic rest without changing the workout logger.
  function decorateWorkout(){const cards=[...$('simpleExerciseList').querySelectorAll('.exercise')];cards.forEach((card,index)=>{card.dataset.exerciseIndex=index;let nav=card.querySelector('.sa-next-movement');if(!nav){nav=document.createElement('button');nav.type='button';nav.className='sa-next-movement';nav.textContent=index===cards.length-1?'Back to workout top':'Next movement ↓';nav.addEventListener('click',()=>{const next=cards[index+1];(next||$('saWorkout')).scrollIntoView({behavior:'smooth',block:'start'})});card.appendChild(nav)} });}
@@ -1215,6 +1225,15 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
 @keyframes saCelebrate{0%,100%{border-color:#29292e}35%{border-color:#ff5262;box-shadow:0 0 0 2px rgba(255,48,64,.12),0 18px 55px rgba(255,48,64,.12)}}
 @keyframes saDonePulse{0%{transform:scale(1)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#simpleApp .sa-celebrate,#simpleApp .sa-celebrate .sa-done{animation:none!important}}
+</style>
+
+<style>
+#simpleApp .sa-photo-add{display:block;text-align:center;padding:12px;border:1px dashed #5a353b;border-radius:10px;background:#170e10;color:#ffc1c8;font-size:11px;font-weight:850;cursor:pointer}
+#simpleApp .sa-photo-gallery{display:flex;gap:9px;overflow-x:auto;padding:10px 0 2px}
+#simpleApp .sa-photo-item{position:relative;flex:0 0 82px;display:grid;gap:5px;text-align:center;color:#999;font-size:9px}
+#simpleApp .sa-photo-item a{display:block;width:82px;height:96px;overflow:hidden;border-radius:9px;border:1px solid #333}
+#simpleApp .sa-photo-item img{width:100%;height:100%;object-fit:cover}
+#simpleApp .sa-photo-item button{position:absolute;right:-5px;top:-6px;width:22px;height:22px;border:1px solid #555;border-radius:50%;background:#222;color:white;font-size:15px}
 </style>
 
 </body></html>
