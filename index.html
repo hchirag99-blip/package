@@ -249,7 +249,77 @@ body{background:radial-gradient(ellipse at 78% 8%,rgba(92,44,171,.24),transparen
 @media(max-width:560px){.wrap{padding-top:148px!important}.hunter-sidebar{top:80px}.hunter-dashboard{gap:10px}.shadow-army-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.shadow-soldier{min-height:170px}.dungeon-grid{grid-template-columns:1fr!important}.dungeon-card{min-height:190px}.equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dashboard-side #hunterStreaks .streak-day{min-height:32px}.top-streak{gap:4px}.top-flame{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-</style></head><body><main class="wrap">
+
+/* ATHLETIC OS — simplified gym mode */
+#simpleApp{--sa-bg:#090a10;--sa-panel:#141620;--sa-line:#292d3d;--sa-text:#f5f3ff;--sa-muted:#999bb0;--sa-accent:#a78bfa;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,rgba(124,88,205,.19),transparent 38%),var(--sa-bg);color:var(--sa-text);font-family:Inter,ui-sans-serif,system-ui,sans-serif;padding:20px 16px 100px}
+body:has(#simpleApp){background:var(--sa-bg)}
+body:has(#simpleApp)>.wrap{display:none!important}
+#simpleApp *{box-sizing:border-box}
+.sa-shell{width:min(100%,760px);margin:0 auto}
+.sa-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0 18px;border-bottom:1px solid var(--sa-line)}
+.sa-brand{font-weight:950;letter-spacing:2.5px;font-size:15px}.sa-brand span{color:var(--sa-accent)}
+.sa-status{font-size:10px;color:#b8a7ff;border:1px solid #55477c;border-radius:99px;padding:6px 10px;letter-spacing:1.3px}
+.sa-clock{padding:25px 0 20px}.sa-time{font-size:clamp(46px,13vw,72px);font-weight:850;letter-spacing:-3px;line-height:1;font-variant-numeric:tabular-nums}.sa-date{font-size:12px;color:var(--sa-muted);margin-top:9px;letter-spacing:1.5px}
+.sa-kicker{font-size:10px;letter-spacing:1.7px;color:var(--sa-muted);font-weight:800}
+.sa-title{font-size:clamp(25px,7vw,34px);font-weight:900;letter-spacing:-1px;margin:5px 0}
+.sa-card{background:linear-gradient(145deg,#191b29,#11131d);border:1px solid var(--sa-line);border-radius:19px;padding:17px;margin-top:14px}
+.sa-focus{font-size:13px;color:#c4c1d7}
+.sa-days{display:flex;gap:7px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.sa-days::-webkit-scrollbar{display:none}
+.sa-days .day{flex:0 0 70px;padding:11px 5px;border-radius:13px;background:#141620;border:1px solid var(--sa-line);color:var(--sa-text)}
+.sa-days .day.active{background:#2a2141;border-color:var(--sa-accent);box-shadow:inset 0 0 0 1px #a78bfa55}
+.sa-days .day b{font-size:12px}.sa-days .day small{font-size:9px}
+.sa-progress{height:8px;background:#292c3b;border-radius:99px;overflow:hidden;margin:14px 0 8px}.sa-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b70e8,#c4a9ff);border-radius:99px;transition:width .2s}
+.sa-progress-copy{font-size:11px;color:var(--sa-muted);display:flex;justify-content:space-between}
+#simpleExerciseList .exercise{margin-top:10px;padding:13px;background:#141620;border:1px solid var(--sa-line);border-radius:15px;box-shadow:none}
+#simpleExerciseList .exercise:hover{transform:none;box-shadow:none}
+#simpleExerciseList .ex-top{align-items:center}
+#simpleExerciseList .ex-name{font-size:15px;font-weight:800}
+#simpleExerciseList .ex-meta,#simpleExerciseList .ex-visual,#simpleExerciseList .progression{display:none!important}
+#simpleExerciseList .pill{font-size:9px;padding:5px 8px}
+#simpleExerciseList .sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+#simpleExerciseList .set{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:8px;background:#0e1018;border:1px solid #303447;border-radius:11px}
+#simpleExerciseList .set>label:first-child,#simpleExerciseList .set input:not([type=checkbox]){display:none!important}
+#simpleExerciseList .set .setcheck{margin:0;display:flex;align-items:center;gap:7px;font-size:11px;color:#d6d3e5}
+#simpleExerciseList .set input[type=checkbox]{width:21px;height:21px;flex:0 0 21px;accent-color:#a78bfa}
+#simpleExerciseList .set.done{background:#211b34;border-color:#8d72d9}
+.sa-done{display:none;width:100%;border:0;border-radius:15px;padding:18px 12px;margin-top:16px;background:linear-gradient(135deg,#9b7cf0,#6e4fca);color:white;font-size:17px;font-weight:950;letter-spacing:.3px;box-shadow:0 10px 30px #7858d733}
+.sa-done.ready{display:block}
+.sa-done:disabled{opacity:.5}
+.sa-timer-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sa-timer{font-size:32px;font-weight:850;font-variant-numeric:tabular-nums}
+.sa-timer-actions{display:flex;gap:7px}.sa-mini{border:1px solid var(--sa-line);background:#222436;color:white;border-radius:10px;padding:10px 13px;font-weight:700}
+.sa-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sa-stat{padding:14px;background:#10121c;border:1px solid var(--sa-line);border-radius:14px}
+.sa-stat strong{display:block;font-size:26px}.sa-stat span{font-size:10px;color:var(--sa-muted);letter-spacing:1px}
+.sa-reward-select{width:100%;margin-top:10px;background:#0e1018!important;border:1px solid var(--sa-line)!important;color:white!important;border-radius:11px;padding:12px}
+.sa-avatar{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed #55506d;border-radius:15px;background:radial-gradient(ellipse,rgba(139,112,232,.16),transparent 65%);padding:18px}
+.sa-avatar-mark{font-size:52px;line-height:1}.sa-avatar p{font-size:12px;color:var(--sa-muted);max-width:320px;margin:10px auto 0}
+.sa-footer{text-align:center;color:#666a80;font-size:10px;padding:24px 0}
+.sa-account{font-size:12px;color:var(--sa-muted);margin-top:8px}
+@media(min-width:650px){#simpleApp{padding:28px 24px 80px}.sa-clock{padding:34px 0 26px}.sa-card{padding:20px}}
+@media(max-width:390px){#simpleExerciseList .sets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style></head><body>
+<div id="simpleApp">
+ <div class="sa-shell">
+  <header class="sa-top"><div class="sa-brand">ATHLETIC <span>OS</span></div><span class="sa-status">GYM MODE</span></header>
+  <section class="sa-clock"><div class="sa-time" id="saClock">--:--</div><div class="sa-date" id="saDate">LOADING DATE</div></section>
+  <section class="sa-card">
+   <div class="sa-kicker">TODAY'S TRAINING</div><div class="sa-title" id="saWorkoutName">YOUR WORKOUT</div><div class="sa-focus" id="saWorkoutFocus">One session. One step forward.</div>
+   <div class="sa-days" id="saDays"></div>
+   <div class="sa-progress"><span id="saProgressBar"></span></div>
+   <div class="sa-progress-copy"><span id="saProgressText">0 sets completed</span><span id="saProgressPct">0%</span></div>
+  </section>
+  <section class="sa-card"><div class="sa-kicker">TODAY'S PLAN</div><div id="simpleExerciseList"></div><button id="saComplete" class="sa-done" type="button">F**K YEAH. DONE!</button><div id="saCompleteNote" class="sa-account">Tick off each set as you finish it. The finish button unlocks when every planned set is checked.</div></section>
+  <section class="sa-card"><div class="sa-timer-row"><div><div class="sa-kicker">REST TIMER</div><div class="sa-timer" id="saTimer">01:30</div></div><div class="sa-timer-actions"><button class="sa-mini" id="saTimerStart">Start</button><button class="sa-mini" id="saTimerReset">Reset</button></div></div></section>
+  <section class="sa-card"><div class="sa-kicker">CONSISTENCY</div><div class="sa-stats"><div class="sa-stat"><strong id="saStreak">0 🔥</strong><span>CURRENT STREAK</span></div><div class="sa-stat"><strong id="saBest">0</strong><span>BEST STREAK</span></div></div></section>
+  <section class="sa-card"><div class="sa-kicker">EARN A REAL-LIFE REWARD</div><div style="font-size:18px;font-weight:850;margin-top:5px" id="saRewardTitle">Your next treat is waiting.</div><div class="sa-focus" id="saRewardText">Build consistency. Keep the reward within your budget.</div><select class="sa-reward-select" id="saRewardChoice" aria-label="Choose your food reward"><option value="Biryani">🍛 Biryani</option><option value="Shawarma">🌯 Shawarma</option><option value="Waffle">🧇 Waffle</option><option value="Your favourite budget treat">⭐ My own budget-friendly treat</option></select><div class="sa-account">7-day milestone: small treat · 14-day milestone: chosen reward · 30-day milestone: bigger treat. You choose what fits your budget.</div></section>
+  <section class="sa-card"><div class="sa-kicker">YOUR PHYSIQUE EVOLUTION</div><div style="font-size:18px;font-weight:850;margin:5px 0 12px">LEAN HUNTER · NOT BULK</div><div class="sa-avatar"><div><div class="sa-avatar-mark">◈</div><p>Your interactive 3D body model comes next. I need front and side reference photos to build a model based on your actual proportions—not a random bodybuilder avatar.</p></div></div></section>
+  <section class="sa-card"><div class="sa-kicker">ACCOUNT & BACKUP</div><div class="sa-account" id="saCloudStatus">Your existing sign-in and cloud sync remain available in the original app data.</div><button class="sa-mini" id="saExport" style="margin-top:12px">Export workout backup</button></section>
+  <footer class="sa-footer">ATHLETIC OS · SHOW UP. DO THE WORK. REPEAT.</footer>
+ </div>
+</div>
+<main class="wrap">
 <header class="top hunter-topbar"><div class="top-brand"><div class="brand-mark">ᛟ</div><div><div class="brand">ATHLETIC OS</div><div class="tag">THE HUNTER SYSTEM</div></div></div><div class="top-rank"><img src="assets/rank-e.webp" id="topRankBadge" alt="Hunter rank"><div><small>HUNTER RANK</small><b id="topRank">E-RANK</b></div><strong id="topLevel">Lv. 1</strong></div><div class="top-xp"><div class="top-xp-label"><span id="topXp">0 / 2,500 XP</span><b id="topXpPct">0%</b></div><div class="top-xp-track"><span id="topXpBar"></span></div></div><div class="top-streak"><span class="top-flame">♨</span><div><b id="topStreak">0-DAY STREAK</b><small>CONSISTENCY +15% XP</small></div></div><div class="top-cloud" id="cloudBadge">● LOCAL MODE</div><div class="top-user">◉</div></header>
 <aside class="hunter-sidebar"><nav><a class="active" href="#hunterDashboard">⌂ <span>Dashboard</span></a><a href="#workoutPanel">♧ <span>Workouts</span></a><a href="#hunterStreaks">▦ <span>Streak & Calendar</span></a><a href="#shadowArmy">♟ <span>Shadow Army</span></a><a href="#dungeons">⚔ <span>Dungeons</span></a><a href="#legendaryEquipment">♜ <span>Equipment</span></a><a href="#hunterProgression">▥ <span>Progress</span></a><a href="#hunterAttributes">♛ <span>Achievements</span></a><a href="#cloudAccount">☁ <span>Cloud Sync</span></a></nav><div class="sidebar-hunter"><img src="assets/ui-hunter-sidebar.webp" alt="Hunter overlooking a shadow realm"></div></aside>
 <div class="hunter-dashboard" id="hunterDashboard"><div class="dashboard-main"><section class="section card" id="shadowArmy">
@@ -499,4 +569,79 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
 </script><script>
 (()=>{const links=[...document.querySelectorAll('.hunter-sidebar nav a')];const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -65% 0px'});targets.forEach(t=>io.observe(t));})();
 </script>
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const names=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+ const dayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ const clock=()=>{const d=new Date();$('saClock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false});$('saDate').textContent=d.toLocaleDateString([], {weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase()};
+ clock();setInterval(clock,1000);
+ // Move the original workout controls into the simplified mobile interface.
+ const days=$('days'),list=$('exerciseList');
+ if(days){days.classList.add('sa-days');$('saDays').appendChild(days)}
+ if(list)$('simpleExerciseList').appendChild(list);
+ const timer=$('timer'),start=$('startTimer'),stop=$('stopTimer');
+ if(timer){timer.id='saTimer';$('saTimer').classList.add('sa-timer')}
+ if(start){start.id='saTimerStart';start.classList.add('sa-mini');$('saTimerStart').textContent='Start'}
+ if(stop){stop.id='saTimerReset';stop.classList.add('sa-mini');$('saTimerReset').textContent='Reset'}
+ // Existing timer handlers were attached before the elements moved/renamed.
+ // Reconnect the compact controls to the original timer state.
+ let t=null,left=90;
+ const drawTimer=()=>{$('saTimer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};
+ $('saTimerStart').addEventListener('click',()=>{if(t)return;t=setInterval(()=>{left--;drawTimer();if(left<=0){clearInterval(t);t=null;left=90;drawTimer();if(navigator.vibrate)navigator.vibrate([150,80,150])}},1000)});
+ $('saTimerReset').addEventListener('click',()=>{clearInterval(t);t=null;left=90;drawTimer()});drawTimer();
+ const completionStore=()=>{data.simpleCompletions=data.simpleCompletions||{};return data.simpleCompletions};
+ const dateKey=()=>todayKey();
+ const key=()=>dateKey()+'_'+selected;
+ function streak(){
+  const daysDone=[...new Set(Object.keys(completionStore()).filter(k=>completionStore()[k]).map(k=>k.slice(0,10)))].sort();
+  const set=new Set(daysDone);let cur=0,best=0,run=0;
+  const cursor=new Date();cursor.setHours(12,0,0,0);
+  for(let i=0;i<500;i++){const day=(cursor.getDay()+6)%7;const stamp=cursor.getFullYear()+'-'+String(cursor.getMonth()+1).padStart(2,'0')+'-'+String(cursor.getDate()).padStart(2,'0');
+   if(day===6){cursor.setDate(cursor.getDate()-1);continue}
+   if(set.has(stamp)){run++;if(i<8)cur=run}else{if(i<8&&run===0)cur=0;break}
+   cursor.setDate(cursor.getDate()-1)
+  }
+  let seq=0;for(let i=0;i<500;i++){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);if((d.getDay()+6)%7===6)continue;const stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(set.has(stamp)){seq++;best=Math.max(best,seq)}else seq=0}
+  return {current:cur,best,completed:set.size}
+ }
+ function refresh(){
+  const selectedPlan=plans[selected];$('saWorkoutName').textContent=selectedPlan.name;$('saWorkoutFocus').textContent=selectedPlan.focus;
+  $('saDays').querySelectorAll('.day').forEach(b=>b.classList.toggle('active',Number(b.dataset.day)===selected));
+  const session=dayData(selected);let total=0,done=0;
+  selectedPlan.ex.forEach((ex,ei)=>{for(let si=0;si<ex[1];si++){total++;if(session[ei+'_'+si]?.done)done++}});
+  const pct=total?Math.round(done/total*100):100;
+  $('saProgressBar').style.width=pct+'%';$('saProgressText').textContent=done+' of '+total+' sets completed';$('saProgressPct').textContent=pct+'%';
+  const complete=total===0||done===total;
+  $('saComplete').classList.toggle('ready',complete&&!completionStore()[key()]);
+  $('saComplete').disabled=!complete;
+  $('saCompleteNote').textContent=completionStore()[key()]?'Session completed. Recover well—you earned it.':complete?'All sets checked. Lock in the session.':'Tick off each set as you finish it. The finish button unlocks when every planned set is checked.';
+  const st=streak();$('saStreak').textContent=st.current+' 🔥';$('saBest').textContent=st.best;
+  const next=st.current<7?7:st.current<14?14:st.current<30?30:60;
+  $('saRewardTitle').textContent=next+'-day streak reward';
+  $('saRewardText').textContent=Math.max(0,next-st.current)+' more completed training day'+(next-st.current===1?'':'s')+' until your next treat.';
+  $('saRewardChoice').value=data.foodReward||'Biryani';
+  $('saCloudStatus').textContent=cloudUser?'Signed in · your existing cloud sync is active.':'Local workout storage active. Sign-in and sync are retained in your existing app data.';
+ }
+ // Day buttons are the original controls, so the original workout logic remains authoritative.
+ $('saDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;setTimeout(refresh,0)});
+ $('simpleExerciseList').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]'))setTimeout(refresh,0)});
+ $('saComplete').addEventListener('click',()=>{
+  const session=dayData(selected);let total=0,done=0;plans[selected].ex.forEach((ex,ei)=>{for(let si=0;si<ex[1];si++){total++;if(session[ei+'_'+si]?.done)done++}});
+  if(!total||done!==total)return;
+  completionStore()[key()]=true;save();refresh();
+  $('saCompleteNote').textContent='F**K YEAH. SESSION LOCKED IN. Go recover.';
+  if(navigator.vibrate)navigator.vibrate([80,50,180]);
+ });
+ $('saRewardChoice').addEventListener('change',e=>{data.foodReward=e.target.value;save();refresh()});
+ $('saExport').addEventListener('click',()=>{const btn=$('exportData');if(btn)btn.click()});
+ // Keep the compact view synchronized with existing render functions and sign-in state.
+ const oldRender=renderWorkout;window.renderWorkout=function(){oldRender();setTimeout(refresh,0)};
+ const oldDays=renderDays;window.renderDays=function(){oldDays();setTimeout(refresh,0)};
+ const oldMetrics=updateMetrics;window.updateMetrics=function(){oldMetrics();setTimeout(refresh,0)};
+ refresh();
+})();
+</script>
+
 </body></html>
