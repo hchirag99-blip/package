@@ -409,6 +409,185 @@ body:has(#simpleApp)>.wrap{display:none!important}
 @media(min-width:761px){#simpleApp .sa-slide-panel{align-items:stretch}#simpleApp .sa-slide-panel[data-panel="workout"]>#saWorkout{max-width:980px}}
 @media(max-width:760px){#simpleApp .sa-slide-panel{padding:14px 14px 94px;gap:12px}#simpleApp .sa-slide-panel>.sa-top{width:calc(100% + 28px);margin:-14px -14px 0;padding:14px 16px}#simpleApp .sa-slide-panel>.sa-card{padding:16px;border-radius:16px}#simpleApp .sa-bottom-nav{width:100%;border-radius:15px 15px 0 0}}
 
+
+/* ATHLETIC OS — visual polish pass */
+#simpleApp{
+ --sa-bg:#08090f;--sa-panel:#11131d;--sa-line:rgba(190,177,255,.15);
+ --sa-text:#f7f5ff;--sa-muted:#9b9bad;--sa-accent:#c3ff5b;
+ --sa-violet:#a78bfa;--sa-pink:#ff8fcb;
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(167,139,250,.16),transparent 32%),
+  radial-gradient(ellipse at 88% 78%,rgba(195,255,91,.075),transparent 30%),
+  #08090f;
+ color:var(--sa-text);
+}
+#simpleApp .sa-slide-panel{position:relative;isolation:isolate}
+#simpleApp .sa-slide-panel:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+ background-image:radial-gradient(rgba(255,255,255,.16) .65px,transparent .65px);
+ background-size:19px 19px;mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+#simpleApp .sa-top{
+ border-bottom:1px solid rgba(190,177,255,.13);
+ background:rgba(8,9,15,.78)!important;
+ backdrop-filter:blur(24px) saturate(150%);
+}
+#simpleApp .sa-brand{font-size:17px;letter-spacing:2.2px;font-weight:1000}
+#simpleApp .sa-brand span{
+ color:var(--sa-accent);text-shadow:0 0 22px rgba(195,255,91,.38)
+}
+#simpleApp .sa-status{
+ color:var(--sa-accent);border:1px solid rgba(195,255,91,.25);
+ background:rgba(195,255,91,.075);letter-spacing:1.6px;
+}
+#simpleApp .sa-clock{padding-top:clamp(26px,5vh,54px);padding-bottom:20px}
+#simpleApp .sa-time{
+ font-size:clamp(48px,8vw,76px);font-weight:950;letter-spacing:-4px;
+ line-height:.95;font-variant-numeric:tabular-nums;
+ background:linear-gradient(110deg,#fff 12%,#c8b8ff 58%,#c3ff5b 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 8px 24px rgba(167,139,250,.13));
+}
+#simpleApp .sa-date{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#a5a2b8}
+#simpleApp .sa-card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,rgba(24,25,39,.96),rgba(14,15,24,.97))!important;
+ border:1px solid rgba(190,177,255,.14)!important;
+ border-radius:24px!important;padding:clamp(18px,3vw,26px)!important;
+ box-shadow:0 18px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+#simpleApp .sa-card:after{
+ content:"";position:absolute;right:-70px;top:-95px;width:190px;height:190px;
+ border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.11),transparent 70%);
+ pointer-events:none;
+}
+#simpleApp #saTrainingSummary{
+ background:linear-gradient(125deg,rgba(39,32,57,.98),rgba(17,18,29,.98) 62%,rgba(24,32,20,.95))!important;
+ border-color:rgba(195,255,91,.22)!important;
+}
+#simpleApp .sa-kicker{
+ color:var(--sa-accent)!important;font-size:10px;font-weight:900;
+ letter-spacing:2.3px;text-transform:uppercase;
+}
+#simpleApp .sa-title{
+ margin-top:8px;font-size:clamp(30px,5.5vw,48px)!important;
+ font-weight:950;line-height:1.02;letter-spacing:-1.8px!important;
+}
+#simpleApp .sa-focus{color:#aaa9bd!important;line-height:1.55}
+#simpleApp .sa-days{display:flex;overflow-x:auto;scrollbar-width:none;padding:18px 0 12px!important}
+#simpleApp .sa-days::-webkit-scrollbar{display:none}
+#simpleApp .sa-days .day{
+ background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.09)!important;
+ border-radius:16px!important;transition:transform .2s,border-color .2s,background .2s;
+}
+#simpleApp .sa-days .day.active{
+ background:linear-gradient(145deg,rgba(195,255,91,.16),rgba(167,139,250,.16))!important;
+ border-color:rgba(195,255,91,.55)!important;
+ box-shadow:0 0 0 1px rgba(195,255,91,.12),0 8px 24px rgba(195,255,91,.08)!important;
+}
+#simpleApp .sa-progress{height:8px!important;border-radius:99px;background:#292a37!important;overflow:hidden}
+#simpleApp .sa-progress span{
+ background:linear-gradient(90deg,var(--sa-violet),var(--sa-pink),var(--sa-accent))!important;
+ border-radius:99px;box-shadow:0 0 18px rgba(195,255,91,.28);
+}
+#simpleApp .sa-progress-copy{font-size:11px;color:#aaa9bd}
+#simpleExerciseList .exercise{
+ background:linear-gradient(145deg,#191b29,#11131d)!important;
+ border:1px solid rgba(190,177,255,.15)!important;border-radius:20px!important;
+ padding:16px!important;margin:14px 0!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.16);
+ transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+#simpleExerciseList .exercise:active{transform:scale(.99)}
+#simpleExerciseList .ex-name{font-size:17px!important;font-weight:900!important;letter-spacing:-.3px}
+#simpleExerciseList .ex-visual{
+ background:rgba(8,9,15,.7)!important;border:1px solid rgba(190,177,255,.12)!important;
+ border-radius:16px!important;padding:9px!important;
+}
+#simpleExerciseList .ex-visual>a:first-child{border-radius:12px!important;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#simpleExerciseList .set{
+ background:rgba(255,255,255,.045)!important;border:1px solid rgba(190,177,255,.14)!important;
+ border-radius:13px!important;transition:background .18s,border-color .18s;
+}
+#simpleExerciseList .set:active{transform:scale(.97)}
+#simpleApp .sa-done{
+ width:100%;min-height:62px;margin-top:18px;border:1px solid rgba(226,255,180,.55)!important;
+ border-radius:18px!important;background:linear-gradient(110deg,#c3ff5b,#a4e83f 48%,#d7ff8b)!important;
+ color:#101509!important;font-size:16px!important;font-weight:1000!important;
+ letter-spacing:.7px!important;text-transform:uppercase;
+ box-shadow:0 10px 34px rgba(195,255,91,.2),inset 0 1px 0 rgba(255,255,255,.6)!important;
+ transition:transform .18s,filter .18s,box-shadow .18s;
+}
+#simpleApp .sa-done:not(:disabled):active{transform:scale(.975);filter:brightness(1.08)}
+#simpleApp .sa-mini,#simpleApp .sa-countdown-buttons button{
+ border:1px solid rgba(190,177,255,.2)!important;background:rgba(255,255,255,.055)!important;
+ color:#f7f5ff!important;border-radius:13px!important;padding:11px 16px!important;
+ font-weight:850!important;transition:transform .18s,border-color .18s,background .18s;
+}
+#simpleApp .sa-countdown-buttons .sa-start{
+ background:linear-gradient(120deg,#c3ff5b,#a5e94b)!important;
+ color:#111609!important;border-color:rgba(195,255,91,.6)!important;
+ box-shadow:0 8px 25px rgba(195,255,91,.14);
+}
+#simpleApp .sa-mini:active,#simpleApp .sa-countdown-buttons button:active{transform:scale(.96)}
+#simpleApp .sa-countdown-readout{
+ font-size:clamp(40px,8vw,58px);font-weight:950;letter-spacing:-2px;
+ color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 28px rgba(167,139,250,.25);
+}
+#simpleApp .dial-ring{fill:#11131f!important;stroke:rgba(195,255,91,.48)!important;stroke-width:2.4!important}
+#simpleApp .dial-inner{stroke:rgba(190,177,255,.2)!important}
+#simpleApp .dial-tick{stroke:#77738c!important}
+#simpleApp .dial-tick.major{stroke:var(--sa-accent)!important}
+#simpleApp .dial-number{fill:#e5e0f8!important}
+#simpleApp .dial-minute{stroke:var(--sa-violet)!important}
+#simpleApp .dial-second{stroke:var(--sa-accent)!important}
+#simpleApp .dial-pin{fill:#fff!important}
+#simpleApp .sa-stat{
+ background:linear-gradient(145deg,rgba(167,139,250,.12),rgba(255,255,255,.025))!important;
+ border:1px solid rgba(190,177,255,.16)!important;border-radius:18px!important;padding:18px!important;
+}
+#simpleApp .sa-stat strong{font-size:clamp(30px,5vw,40px)!important;font-weight:950;letter-spacing:-1px}
+#simpleApp .sa-stat span{color:#aaa9bd!important;font-size:9px;letter-spacing:1.5px}
+#simpleApp .sa-reward-select,#simpleApp .sa-duration{
+ background:#0b0d15!important;border:1px solid rgba(190,177,255,.22)!important;
+ border-radius:14px!important;color:#fff!important;min-height:48px;
+}
+#simpleApp .sa-avatar{
+ border:1px solid rgba(195,255,91,.25)!important;border-radius:20px!important;
+ background:radial-gradient(ellipse at 50% 25%,rgba(167,139,250,.22),transparent 65%),#10121c!important;
+}
+#simpleApp .sa-avatar-mark{color:var(--sa-accent);filter:drop-shadow(0 0 16px rgba(195,255,91,.28))}
+#simpleApp .sa-bottom-nav{
+ width:min(calc(100% - 28px),470px)!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;
+ border:1px solid rgba(190,177,255,.2)!important;border-radius:22px!important;
+ background:rgba(17,18,29,.82)!important;backdrop-filter:blur(28px) saturate(160%)!important;
+ box-shadow:0 12px 45px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.06)!important;
+ padding:9px!important;
+}
+#simpleApp .sa-bottom-nav a{flex:1;min-width:0!important;border-radius:15px!important;padding:9px 6px!important;transition:all .2s}
+#simpleApp .sa-bottom-nav a span{font-size:20px!important}
+#simpleApp .sa-bottom-nav a small{font-size:9px!important;letter-spacing:.5px}
+#simpleApp .sa-bottom-nav a.active{
+ color:var(--sa-accent)!important;background:rgba(195,255,91,.1)!important;
+ box-shadow:inset 0 0 0 1px rgba(195,255,91,.2),0 0 22px rgba(195,255,91,.07);
+}
+#simpleApp .sa-footer{color:#77768b!important;letter-spacing:1.8px;font-weight:800}
+@media(min-width:761px){
+ #simpleApp .sa-slide-panel{padding-top:24px}
+ #simpleApp .sa-slide-panel[data-panel="home"]>.sa-card{max-width:920px}
+ #simpleApp .sa-slide-panel[data-panel="workout"]>#saWorkout{max-width:1000px}
+}
+@media(max-width:520px){
+ #simpleApp .sa-time{letter-spacing:-2.5px}
+ #simpleApp .sa-card{border-radius:21px!important}
+ #simpleExerciseList .ex-visual>a:first-child{flex-basis:104px!important;width:104px!important;height:96px!important}
+ #simpleApp .sa-bottom-nav{bottom:calc(8px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #simpleApp .sa-status{animation:saPulse 3.5s ease-in-out infinite}
+ @keyframes saPulse{0%,100%{box-shadow:0 0 0 rgba(195,255,91,0)}50%{box-shadow:0 0 18px rgba(195,255,91,.12)}}
+}
+
 </style></head><body>
 <div id="simpleApp">
  <div class="sa-shell">
