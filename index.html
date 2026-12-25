@@ -410,6 +410,33 @@ body:has(#simpleApp)>.wrap{display:none!important}
 @media(max-width:760px){#simpleApp .sa-slide-panel{padding:14px 14px 94px;gap:12px}#simpleApp .sa-slide-panel>.sa-top{width:calc(100% + 28px);margin:-14px -14px 0;padding:14px 16px}#simpleApp .sa-slide-panel>.sa-card{padding:16px;border-radius:16px}#simpleApp .sa-bottom-nav{width:100%;border-radius:15px 15px 0 0}}
 
 
+
+/* SCROLL FIX: keep horizontal panels, restore reliable vertical scrolling */
+html,body{height:100%;min-height:100%;overflow:hidden}
+#simpleApp{height:100dvh;min-height:0;overflow:hidden}
+#simpleApp .sa-shell{
+ height:100dvh;min-height:0;min-width:0;
+ align-items:stretch;
+ overflow-x:auto;overflow-y:hidden;
+}
+#simpleApp .sa-slide-panel{
+ height:100dvh;min-height:0;min-width:100%;
+ flex:0 0 100%;
+ overflow-x:hidden;overflow-y:auto;
+ -webkit-overflow-scrolling:touch;
+ overscroll-behavior-y:contain;
+ touch-action:pan-y pinch-zoom;
+}
+#simpleApp .sa-slide-panel[data-panel="home"],
+#simpleApp .sa-slide-panel[data-panel="workout"],
+#simpleApp .sa-slide-panel[data-panel="timer"],
+#simpleApp .sa-slide-panel[data-panel="progress"]{scrollbar-width:thin;scrollbar-color:rgba(195,255,91,.35) transparent}
+#simpleApp .sa-slide-panel::-webkit-scrollbar{width:4px}
+#simpleApp .sa-slide-panel::-webkit-scrollbar-thumb{background:rgba(195,255,91,.28);border-radius:99px}
+@media(max-width:760px){
+ #simpleApp .sa-slide-panel{height:100dvh;min-height:0;overflow-y:auto;touch-action:pan-y pinch-zoom}
+}
+
 /* ATHLETIC OS — visual polish pass */
 #simpleApp{
  --sa-bg:#08090f;--sa-panel:#11131d;--sa-line:rgba(190,177,255,.15);
