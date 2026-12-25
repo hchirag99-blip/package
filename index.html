@@ -1506,3 +1506,91 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
 #simpleExerciseList .set.done .sa-slider-heading output{color:#ff9aa4}
 @media(prefers-reduced-motion:reduce){#simpleExerciseList input[type=range][data-field]{scroll-behavior:auto}}
 </style>
+
+
+<style>
+/* FIX: make the load/reps sliders visible above legacy input-hiding rules. */
+#simpleApp #simpleExerciseList .sets{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:9px!important;
+}
+#simpleApp #simpleExerciseList .set{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:9px!important;
+  min-width:0!important;
+  padding:12px!important;
+}
+#simpleApp #simpleExerciseList .set input[type="range"][data-field]{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  width:100%!important;
+  min-width:0!important;
+  height:30px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  accent-color:#1ed760!important;
+  cursor:grab!important;
+  touch-action:pan-y!important;
+}
+#simpleApp #simpleExerciseList .set input[type="range"][data-field]::-webkit-slider-runnable-track{
+  height:6px;border-radius:99px;background:linear-gradient(90deg,#167b45,#1ed760 65%,#3a3a3a 65%);
+}
+#simpleApp #simpleExerciseList .set input[type="range"][data-field]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-7px;
+  border:3px solid #07140c;border-radius:50%;background:#1ed760;
+  box-shadow:0 0 0 2px #1ed760,0 0 12px rgba(30,215,96,.32);
+}
+#simpleApp #simpleExerciseList .set input[type="range"][data-field]::-moz-range-track{
+  height:6px;border-radius:99px;background:#3a3a3a;
+}
+#simpleApp #simpleExerciseList .set input[type="range"][data-field]::-moz-range-progress{
+  height:6px;border-radius:99px;background:#1ed760;
+}
+#simpleApp #simpleExerciseList .set input[type="range"][data-field]::-moz-range-thumb{
+  width:15px;height:15px;border:3px solid #07140c;border-radius:50%;background:#1ed760;
+  box-shadow:0 0 0 2px #1ed760;
+}
+#simpleApp #simpleExerciseList .set input[type="range"][data-field]:active{cursor:grabbing!important}
+#simpleApp #simpleExerciseList .set .setcheck.heart-check{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;min-height:40px!important;width:100%!important;
+  margin:2px 0 0!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  outline:0!important;cursor:pointer!important;
+}
+#simpleApp #simpleExerciseList .set .setcheck.heart-check input[type="checkbox"]{
+  appearance:none!important;-webkit-appearance:none!important;
+  position:absolute!important;width:1px!important;height:1px!important;
+  margin:0!important;padding:0!important;border:0!important;opacity:0!important;
+  pointer-events:none!important;outline:0!important;box-shadow:none!important;
+}
+#simpleApp #simpleExerciseList .set .setcheck.heart-check:focus,
+#simpleApp #simpleExerciseList .set .setcheck.heart-check:focus-within{
+  outline:0!important;box-shadow:none!important;
+}
+#simpleApp #simpleExerciseList .set .setcheck.heart-check:focus-within .heart-icon{
+  outline:0!important;border:0!important;box-shadow:none!important;
+}
+#simpleApp #simpleExerciseList .set .heart-icon{
+  display:inline-block!important;font-size:30px!important;line-height:1!important;
+  color:#686868!important;transform:scale(1)!important;
+}
+#simpleApp #simpleExerciseList .set .setcheck.heart-check input:checked + .heart-icon{
+  color:#ff3040!important;transform:scale(1.14)!important;
+  filter:drop-shadow(0 0 9px rgba(255,48,64,.5))!important;
+}
+#simpleApp #simpleExerciseList .set .heart-state{display:none!important}
+@media(min-width:700px){
+  #simpleApp #simpleExerciseList .sets{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style>
