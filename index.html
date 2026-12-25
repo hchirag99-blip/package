@@ -1031,7 +1031,7 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
   $('saCountdownStart').disabled=countdownLeft<=0;
   $('saCountdownStop').disabled=true;
  }
- root.querySelectorAll('[data-rest-seconds]').forEach(button=>button.addEventListener('click',()=>{
+ $('simpleApp').querySelectorAll('[data-rest-seconds]').forEach(button=>button.addEventListener('click',()=>{
   if(countdownInterval)return;
   const seconds=Number(button.dataset.restSeconds);
   $('saDuration').value=seconds;countdownTotal=seconds;countdownLeft=seconds;
