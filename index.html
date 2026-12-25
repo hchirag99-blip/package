@@ -671,7 +671,12 @@ html,body{height:100%;min-height:100%;overflow:hidden}
   </section>
   <section class="sa-card" id="saProgress"><div class="sa-kicker">CONSISTENCY</div><div class="sa-stats"><div class="sa-stat"><strong id="saStreak">0 🔥</strong><span>CURRENT STREAK</span></div><div class="sa-stat"><strong id="saBest">0</strong><span>BEST STREAK</span></div></div></section>
   <section class="sa-card" id="saRewards"><div class="sa-kicker">EARN A REAL-LIFE REWARD</div><div style="font-size:18px;font-weight:850;margin-top:5px" id="saRewardTitle">Your next treat is waiting.</div><div class="sa-focus" id="saRewardText">Build consistency. Keep the reward within your budget.</div><select class="sa-reward-select" id="saRewardChoice" aria-label="Choose your food reward"><option value="Biryani">🍛 Biryani</option><option value="Shawarma">🌯 Shawarma</option><option value="Waffle">🧇 Waffle</option><option value="Your favourite budget treat">⭐ My own budget-friendly treat</option></select><div class="sa-account">7-day milestone: small treat · 14-day milestone: chosen reward · 30-day milestone: bigger treat. You choose what fits your budget.</div></section>
-  <section class="sa-card" id="saPhysique"><div class="sa-kicker">YOUR PHYSIQUE EVOLUTION</div><div style="font-size:18px;font-weight:850;margin:5px 0 12px">LEAN HUNTER · NOT BULK</div><div class="sa-avatar"><div><div class="sa-avatar-mark">◈</div><p>Your interactive 3D body model comes next. I need front and side reference photos to build a model based on your actual proportions—not a random bodybuilder avatar.</p></div></div></section>
+  <section class="sa-card" id="saPhysique"><div class="sa-kicker">YOUR PHYSIQUE EVOLUTION</div><div style="font-size:18px;font-weight:850;margin:5px 0 12px">LEAN HUNTER · NOT BULK</div><div class="sa-physique-intro">Two rotatable models. Drag either model to turn it; use the reset control to return to the front.</div>
+   <div class="sa-model-grid">
+    <article class="sa-model-card"><div class="sa-model-head"><div><span class="sa-model-tag">BASELINE</span><h3>01 · CURRENT</h3></div><span class="sa-model-dot"></span></div><div class="sa-model-stage"><canvas id="saCurrentModel" aria-label="Rotatable 3D model representing current physique"></canvas><div class="sa-model-hint">DRAG TO ROTATE</div></div><div class="sa-model-foot"><span>Based on your reference photos</span><button type="button" class="sa-model-reset" data-reset="saCurrentModel">Reset view ↺</button></div></article>
+    <article class="sa-model-card sa-model-goal"><div class="sa-model-head"><div><span class="sa-model-tag">YOUR DIRECTION</span><h3>02 · GOAL</h3></div><span class="sa-model-dot"></span></div><div class="sa-model-stage"><canvas id="saGoalModel" aria-label="Rotatable 3D model representing a realistic lean athletic goal physique"></canvas><div class="sa-model-hint">DRAG TO ROTATE</div></div><div class="sa-model-foot"><span>Lean athletic · not bulky</span><button type="button" class="sa-model-reset" data-reset="saGoalModel">Reset view ↺</button></div></article>
+   </div>
+   <div class="sa-model-note">These are illustrative 3D proportions, not a medical scan or a prediction. Your goal model is a visual direction; real progress depends on training, recovery, nutrition and time.</section>
   <section class="sa-card" id="saAccount"><div class="sa-kicker">ACCOUNT & BACKUP</div><div class="sa-account" id="saCloudStatus">Your existing sign-in and cloud sync remain available in the original app data.</div><button class="sa-mini" id="saExport" style="margin-top:12px">Export workout backup</button></section>
   <footer class="sa-footer">ATHLETIC OS · SHOW UP. DO THE WORK. REPEAT.</footer><nav class="sa-bottom-nav" aria-label="Main navigation"><a class="active" href="#saHome"><span>⌂</span><small>Home</small></a><a href="#saWorkout"><span>▤</span><small>Workout</small></a><a href="#saClockCard"><span>◷</span><small>Timer</small></a><a href="#saProgress"><span>◉</span><small>Progress</small></a></nav>
  </div>
@@ -1104,4 +1109,65 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
 })();
 </script>
 
+<style>
+.sa-physique-intro{color:#a9a9b5;font-size:13px;line-height:1.55;margin:-4px 0 14px}.sa-model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sa-model-card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:linear-gradient(160deg,#191923,#101017);padding:10px}.sa-model-head{display:flex;justify-content:space-between;align-items:center}.sa-model-tag{font-size:9px;letter-spacing:1.6px;color:#c3ff5b;font-weight:800}.sa-model-head h3{font-size:14px;margin:4px 0 0;color:#f4f3f8}.sa-model-dot{width:8px;height:8px;border-radius:50%;background:#c3ff5b;box-shadow:0 0 12px #c3ff5b}.sa-model-goal .sa-model-dot{background:#b99aff;box-shadow:0 0 12px #b99aff}.sa-model-stage{height:260px;position:relative;margin:4px -4px 0;touch-action:pan-y;overflow:hidden}.sa-model-stage canvas{width:100%;height:100%;display:block;cursor:grab;outline:none}.sa-model-stage canvas:active{cursor:grabbing}.sa-model-hint{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:1.7px;color:#777786;pointer-events:none}.sa-model-foot{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:9px;color:#9999a7}.sa-model-reset{border:1px solid #393944;border-radius:20px;padding:6px 8px;background:#22222d;color:#eee;font-size:10px;white-space:nowrap}.sa-model-note{font-size:11px;color:#8e8e9d;line-height:1.55;margin-top:12px}
+@media(max-width:390px){.sa-model-grid{gap:7px}.sa-model-card{padding:7px}.sa-model-stage{height:225px}.sa-model-foot{font-size:8px}.sa-model-reset{font-size:9px;padding:5px 6px}}
+</style><script>
+(()=> {
+ const load=()=>{
+  if(!window.THREE||window.__athleticModelsReady)return;
+  window.__athleticModelsReady=true;
+  const THREE=window.THREE;
+  const mats={skin:new THREE.MeshStandardMaterial({color:0xb98268,roughness:.78}),skinLight:new THREE.MeshStandardMaterial({color:0xc99177,roughness:.8}),shorts:new THREE.MeshStandardMaterial({color:0x252b39,roughness:.9}),detail:new THREE.MeshStandardMaterial({color:0x986b59,roughness:.9})};
+  function ellipsoid(parent,mat,pos,scale){const m=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),mat);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+  function limb(parent,mat,a,b,r1,r2){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),18,1),mat);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;parent.add(m);ellipsoid(parent,mat,a,[r1,r1,r1]);ellipsoid(parent,mat,b,[r2,r2,r2]);return m}
+  function build(canvasId,goal){
+   const canvas=document.getElementById(canvasId);if(!canvas)return;
+   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setClearColor(0x000000,0);
+   const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,1.35,8.4);
+   scene.add(new THREE.HemisphereLight(0xffffff,0x282333,2.0));const key=new THREE.DirectionalLight(0xffe4cf,2.5);key.position.set(-3,5,5);scene.add(key);const rim=new THREE.DirectionalLight(0x9b83ff,1.4);rim.position.set(3,2,-4);scene.add(rim);
+   const body=new THREE.Group();scene.add(body);
+   const shoulder=goal?0.91:0.79,waist=goal?0.47:0.57,chest=goal?0.73:0.65,arm=goal?0.145:0.13;
+   // Torso and neck
+   ellipsoid(body,mats.skin,[0,1.12,0],[waist,.63,.31]);
+   ellipsoid(body,mats.skinLight,[0,1.62,0],[shoulder,.37,.34]);
+   ellipsoid(body,mats.skin,[0,1.91,0],[.17,.23,.17]);
+   // Chest, obliques and abdominal forms
+   ellipsoid(body,mats.skinLight,[-.32,1.55,.255],[chest*.48,.25,.13]);ellipsoid(body,mats.skinLight,[.32,1.55,.255],[chest*.48,.25,.13]);
+   for(const side of [-1,1]){ellipsoid(body,mats.skin,[side*(waist*.84),1.18,.19],[.12,.36,.12]);}
+   const abMat=mats.skinLight;
+   for(let row=0;row<3;row++)for(let side of [-1,1])ellipsoid(body,abMat,[side*.105,1.32-row*.17,.285],[goal?.105:.09,.065,.035]);
+   // Back width / lats visible as side contours
+   ellipsoid(body,mats.skin,[0,1.34,-.19],[goal?.77:.64,.43,.19]);
+   // Arms, slightly away from torso
+   for(const side of [-1,1]){
+    const x=side*(shoulder+.12);
+    ellipsoid(body,mats.skin,[side*shoulder,1.62,0],[.19,.22,.19]);
+    limb(body,mats.skin,[x,1.57,0],[side*(shoulder+.19),.92,.015],arm,arm*.78);
+    limb(body,mats.skin,[side*(shoulder+.19),.92,.015],[side*(shoulder+.2),.36,.11],arm*.78,arm*.62);
+    ellipsoid(body,mats.skinLight,[side*(shoulder+.2),.23,.12],[.09,.16,.07]);
+    // legs
+    limb(body,mats.skin,[side*.22,.48,0],[side*.25,-.42,.015],.17,.135);
+    limb(body,mats.skin,[side*.25,-.42,.015],[side*.25,-1.25,.06],.135,.105);
+    ellipsoid(body,mats.skin,[side*.25,-1.34,.16],[.12,.12,.23]);
+   }
+   // Shorts
+   ellipsoid(body,mats.shorts,[0,.32,0],[.39,.24,.34]);
+   for(const side of [-1,1])ellipsoid(body,mats.shorts,[side*.2,.12,0],[.19,.2,.32]);
+   // subtle floor ring
+   const ring=new THREE.Mesh(new THREE.RingGeometry(1.05,1.08,64),new THREE.MeshBasicMaterial({color:goal?0xa78bfa:0xc3ff5b,transparent:true,opacity:.42,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=-1.48;body.add(ring);
+   body.position.y=-.02;
+   let dragging=false,lastX=0,rot=0;
+   canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});
+   canvas.addEventListener('pointermove',e=>{if(!dragging)return;rot+=(e.clientX-lastX)*.012;lastX=e.clientX;body.rotation.y=rot});
+   const stop=()=>dragging=false;canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+   const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);resize();
+   const reset=()=>{rot=0;body.rotation.y=0};document.querySelector('[data-reset="'+canvasId+'"]')?.addEventListener('click',reset);
+   const draw=()=>{renderer.render(scene,camera);requestAnimationFrame(draw)};draw();
+  }
+  build('saCurrentModel',false);build('saGoalModel',true);
+ };
+ if(window.THREE)load();else{const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js';script.onload=load;script.onerror=()=>{document.querySelectorAll('.sa-model-stage').forEach(el=>el.innerHTML='<p style="padding:24px;color:#aaa;font-size:12px">3D library could not load. Connect to the internet and refresh.</p>')};document.head.appendChild(script)}
+})();
+</script>
 </body></html>
