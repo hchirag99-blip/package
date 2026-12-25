@@ -747,6 +747,37 @@ body:has(#simpleApp){background:#080d0b!important}
  #simpleApp,#simpleApp .sa-slide-panel{animation:none!important}
 }
 
+
+/* ATHLETIC OS — interactive 3D emerald atmosphere */
+#simpleApp{position:relative;isolation:isolate;--scene-x:0deg;--scene-y:0deg;--scene-shift-x:0px;--scene-shift-y:0px}
+#simpleApp::before{
+ content:"";position:fixed;z-index:0;pointer-events:none;
+ width:min(112vw,980px);height:min(112vw,980px);left:50%;top:42%;
+ transform:translate3d(calc(-50% + var(--scene-shift-x)),calc(-50% + var(--scene-shift-y)),0) perspective(900px) rotateX(calc(66deg + var(--scene-x))) rotateZ(var(--scene-y));
+ border-radius:50%;
+ background:
+  radial-gradient(ellipse at center,transparent 0 27%,rgba(35,255,133,.13) 27.3% 27.6%,transparent 28% 42%,rgba(35,255,133,.09) 42.3% 42.6%,transparent 43% 58%,rgba(87,255,174,.07) 58.3% 58.6%,transparent 59%),
+  conic-gradient(from 20deg,transparent 0 18%,rgba(30,215,96,.2) 22%,transparent 28% 58%,rgba(0,190,160,.18) 64%,transparent 72%);
+ filter:blur(.2px) drop-shadow(0 0 45px rgba(30,215,96,.12));
+ opacity:.78;animation:saOrbitFloat 22s ease-in-out infinite alternate;
+}
+#simpleApp .sa-shell{position:relative;z-index:1}
+#simpleApp .sa-slide-panel{background-color:transparent!important}
+#simpleApp .sa-card{transform:translateZ(0);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+#simpleApp .sa-card:hover{border-color:rgba(30,215,96,.27)!important;box-shadow:0 22px 62px rgba(0,0,0,.34),0 0 28px rgba(30,215,96,.055)!important}
+@keyframes saOrbitFloat{
+ 0%{margin-top:-2.5%;filter:drop-shadow(0 0 35px rgba(30,215,96,.09))}
+ 100%{margin-top:2.5%;filter:drop-shadow(0 0 65px rgba(0,210,160,.16))}
+}
+@media(max-width:760px){
+ #simpleApp::before{width:145vw;height:145vw;top:34%;opacity:.55}
+ #simpleApp .sa-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #simpleApp::before{animation:none!important;transform:translate3d(-50%,-50%,0) perspective(900px) rotateX(66deg)!important}
+ #simpleApp .sa-card{transition:none!important}
+}
+
 </style></head><body>
 <div id="simpleApp">
  <div class="sa-shell">
@@ -1250,6 +1281,33 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
 #simpleApp .sa-photo-item button{position:absolute;right:-5px;top:-6px;width:22px;height:22px;border:1px solid #555;border-radius:50%;background:#222;color:white;font-size:15px}
 </style>
 
+
+<script>
+(()=> {
+ const app=document.getElementById('simpleApp');
+ if(!app || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ let last=0;
+ app.addEventListener('pointermove',event=>{
+  if(event.pointerType==='touch') return;
+  const now=performance.now();
+  if(now-last<32) return;
+  last=now;
+  const rect=app.getBoundingClientRect();
+  const nx=((event.clientX-rect.left)/Math.max(rect.width,1)-.5)*2;
+  const ny=((event.clientY-rect.top)/Math.max(rect.height,1)-.5)*2;
+  app.style.setProperty('--scene-x',(ny*3).toFixed(2)+'deg');
+  app.style.setProperty('--scene-y',(nx*5).toFixed(2)+'deg');
+  app.style.setProperty('--scene-shift-x',(nx*12).toFixed(1)+'px');
+  app.style.setProperty('--scene-shift-y',(ny*10).toFixed(1)+'px');
+ },{passive:true});
+ app.addEventListener('pointerleave',()=>{
+  app.style.setProperty('--scene-x','0deg');
+  app.style.setProperty('--scene-y','0deg');
+  app.style.setProperty('--scene-shift-x','0px');
+  app.style.setProperty('--scene-shift-y','0px');
+ },{passive:true});
+})();
+</script>
 </body></html>
 
 <style>
