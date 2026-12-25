@@ -348,13 +348,13 @@ body:has(#simpleApp)>.wrap{display:none!important}
 #simpleApp .sa-time{font-size:clamp(34px,5vw,48px);letter-spacing:-2px}
 #simpleApp .sa-date{margin:0 0 6px;font-size:11px}
 #simpleApp .sa-card{margin:0 0 18px;padding:20px;background:#111218;border:1px solid #282a34;border-radius:18px;box-shadow:0 8px 26px rgba(0,0,0,.16)}
-#simpleApp .sa-card:nth-of-type(1){grid-column:1/-1;background:linear-gradient(110deg,#17131f,#111218 55%,#17131f);border-color:#3a304b}
-#simpleApp .sa-card:nth-of-type(2){grid-column:1;grid-row:4/span 3}
-#simpleApp .sa-clock-card{grid-column:2;grid-row:4}
-#simpleApp .sa-card#saProgress{grid-column:2;grid-row:5}
-#simpleApp .sa-card:nth-of-type(5){grid-column:2;grid-row:6}
-#simpleApp .sa-card:nth-of-type(6){grid-column:1;grid-row:7}
-#simpleApp .sa-card:nth-of-type(7){grid-column:2;grid-row:7}
+#simpleApp #saTrainingSummary{grid-column:1/-1;background:linear-gradient(110deg,#17131f,#111218 55%,#17131f);border-color:#3a304b}
+#simpleApp #saWorkout{grid-column:1;grid-row:4/span 4}
+#simpleApp #saClockCard{grid-column:2;grid-row:4}
+#simpleApp #saProgress{grid-column:2;grid-row:5}
+#simpleApp #saRewards{grid-column:2;grid-row:6}
+#simpleApp #saPhysique{grid-column:1;grid-row:8}
+#simpleApp #saAccount{grid-column:2;grid-row:8}
 #simpleApp .sa-kicker{color:#aaa8b6;font-size:10px;letter-spacing:1.7px}
 #simpleApp .sa-title{font-size:clamp(28px,4vw,38px);letter-spacing:-1.2px}
 #simpleApp .sa-focus{font-size:13px;color:#b7b5c2}
@@ -392,7 +392,7 @@ body:has(#simpleApp)>.wrap{display:none!important}
  <div class="sa-shell">
   <header class="sa-top" id="saHome"><div class="sa-brand">ATHLETIC <span>OS</span></div><span class="sa-status">GYM MODE</span></header>
   <section class="sa-clock"><div class="sa-time" id="saClock">--:--</div><div class="sa-date" id="saDate">LOADING DATE</div></section>
-  <section class="sa-card">
+  <section class="sa-card" id="saTrainingSummary">
    <div class="sa-kicker">TODAY'S TRAINING</div><div class="sa-title" id="saWorkoutName">YOUR WORKOUT</div><div class="sa-focus" id="saWorkoutFocus">One session. One step forward.</div>
    <div class="sa-days" id="saDays"></div>
    <div class="sa-progress"><span id="saProgressBar"></span></div>
@@ -427,9 +427,9 @@ body:has(#simpleApp)>.wrap{display:none!important}
    </div>
   </section>
   <section class="sa-card" id="saProgress"><div class="sa-kicker">CONSISTENCY</div><div class="sa-stats"><div class="sa-stat"><strong id="saStreak">0 🔥</strong><span>CURRENT STREAK</span></div><div class="sa-stat"><strong id="saBest">0</strong><span>BEST STREAK</span></div></div></section>
-  <section class="sa-card"><div class="sa-kicker">EARN A REAL-LIFE REWARD</div><div style="font-size:18px;font-weight:850;margin-top:5px" id="saRewardTitle">Your next treat is waiting.</div><div class="sa-focus" id="saRewardText">Build consistency. Keep the reward within your budget.</div><select class="sa-reward-select" id="saRewardChoice" aria-label="Choose your food reward"><option value="Biryani">🍛 Biryani</option><option value="Shawarma">🌯 Shawarma</option><option value="Waffle">🧇 Waffle</option><option value="Your favourite budget treat">⭐ My own budget-friendly treat</option></select><div class="sa-account">7-day milestone: small treat · 14-day milestone: chosen reward · 30-day milestone: bigger treat. You choose what fits your budget.</div></section>
-  <section class="sa-card"><div class="sa-kicker">YOUR PHYSIQUE EVOLUTION</div><div style="font-size:18px;font-weight:850;margin:5px 0 12px">LEAN HUNTER · NOT BULK</div><div class="sa-avatar"><div><div class="sa-avatar-mark">◈</div><p>Your interactive 3D body model comes next. I need front and side reference photos to build a model based on your actual proportions—not a random bodybuilder avatar.</p></div></div></section>
-  <section class="sa-card"><div class="sa-kicker">ACCOUNT & BACKUP</div><div class="sa-account" id="saCloudStatus">Your existing sign-in and cloud sync remain available in the original app data.</div><button class="sa-mini" id="saExport" style="margin-top:12px">Export workout backup</button></section>
+  <section class="sa-card" id="saRewards"><div class="sa-kicker">EARN A REAL-LIFE REWARD</div><div style="font-size:18px;font-weight:850;margin-top:5px" id="saRewardTitle">Your next treat is waiting.</div><div class="sa-focus" id="saRewardText">Build consistency. Keep the reward within your budget.</div><select class="sa-reward-select" id="saRewardChoice" aria-label="Choose your food reward"><option value="Biryani">🍛 Biryani</option><option value="Shawarma">🌯 Shawarma</option><option value="Waffle">🧇 Waffle</option><option value="Your favourite budget treat">⭐ My own budget-friendly treat</option></select><div class="sa-account">7-day milestone: small treat · 14-day milestone: chosen reward · 30-day milestone: bigger treat. You choose what fits your budget.</div></section>
+  <section class="sa-card" id="saPhysique"><div class="sa-kicker">YOUR PHYSIQUE EVOLUTION</div><div style="font-size:18px;font-weight:850;margin:5px 0 12px">LEAN HUNTER · NOT BULK</div><div class="sa-avatar"><div><div class="sa-avatar-mark">◈</div><p>Your interactive 3D body model comes next. I need front and side reference photos to build a model based on your actual proportions—not a random bodybuilder avatar.</p></div></div></section>
+  <section class="sa-card" id="saAccount"><div class="sa-kicker">ACCOUNT & BACKUP</div><div class="sa-account" id="saCloudStatus">Your existing sign-in and cloud sync remain available in the original app data.</div><button class="sa-mini" id="saExport" style="margin-top:12px">Export workout backup</button></section>
   <footer class="sa-footer">ATHLETIC OS · SHOW UP. DO THE WORK. REPEAT.</footer><nav class="sa-bottom-nav" aria-label="Main navigation"><a class="active" href="#saHome"><span>⌂</span><small>Home</small></a><a href="#saWorkout"><span>▤</span><small>Workout</small></a><a href="#saClockCard"><span>◷</span><small>Timer</small></a><a href="#saProgress"><span>◉</span><small>Progress</small></a></nav>
  </div>
 </div>
