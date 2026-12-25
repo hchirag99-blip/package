@@ -666,8 +666,9 @@ $('rankupSound').textContent='SOUND: '+(localStorage.getItem('athleticOS_rankup_
  function paintCountdown(){
   $('saCountdownReadout').textContent=formatCountdown(countdownLeft);
   const elapsed=countdownTotal-countdownLeft;
-  const minuteAngle=(countdownLeft/3600)*360;
-  const secondAngle=((countdownLeft%60)/60)*360;
+  // Hands advance clockwise as elapsed time increases.
+  const minuteAngle=(elapsed/3600)*360;
+  const secondAngle=((elapsed%60)/60)*360;
   $('saMinuteHand').setAttribute('transform','rotate('+minuteAngle+' 120 120)');
   $('saSecondHand').setAttribute('transform','rotate('+secondAngle+' 120 120)');
  }
